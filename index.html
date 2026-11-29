@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
 <title>パンのお取り置き予約｜トヰチ屋（試作品）</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9a5b26">
+<meta name="apple-mobile-web-app-title" content="トヰチ屋予約">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -90,14 +92,15 @@ h2{font-size:19px;margin:18px 0 4px}
 .off{opacity:.55}
 .off-badge{display:inline-block;background:var(--ink);color:#fff;font-size:12px;border-radius:6px;padding:2px 8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none}
 .btn-primary{background:var(--main);color:#fff}
 .btn-primary:disabled{background:#dccdbd;cursor:not-allowed}
 .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-danger{background:#fff;border:1px solid var(--ng);color:var(--ng)}
 .btn-block{width:100%}
 .btn-sm{min-height:36px;padding:6px 12px;font-size:13px;border-radius:9px}
 
-.cartbar{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px}
+.cartbar{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;z-index:5}
 .cartbar .wrap{display:flex;gap:12px;align-items:center}
 .cartbar .sum{flex:1;font-size:13px;color:var(--muted);line-height:1.4}
 .cartbar .sum b{display:block;color:var(--ink);font-size:18px}
@@ -116,7 +119,8 @@ label.f .req{color:var(--ng);font-size:12px;margin-left:4px}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0}
 .lines{list-style:none;margin:0;padding:0}
-.lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.lines li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.lines li:last-child{border-bottom:0}
 .lines small{color:var(--muted)}
 .total{display:flex;justify-content:space-between;font-weight:700;padding-top:10px;font-size:16px}
 
@@ -127,35 +131,45 @@ label.f .req{color:var(--ng);font-size:12px;margin-left:4px}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px 40px;line-height:1.8}
 footer a{color:var(--muted)}
 
-/* オーナー画面 */
-.admin-top{background:var(--ink);color:#fff}
-.admin-top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+/* ============ オーナー画面 ============ */
+.admin-top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:6}
+.admin-top .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
 .admin-top h1{font-size:16px;margin:0}
-.admin-top a{color:#fff;font-size:13px}
-.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:2px}
-.tabs button{flex:1 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 10px;cursor:pointer;font-size:13px;min-height:40px}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.admin-top button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:12.5px;padding:4px 10px;cursor:pointer}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.tabbar button{border:0;background:none;padding:8px 2px 9px;font-size:11.5px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+.tabbar button .ic{font-size:20px;line-height:1.1}
+.tabbar button[aria-selected="true"]{color:var(--main-deep);font-weight:700}
+.admin-main{padding-bottom:96px}
+.login{max-width:360px;margin:40px auto;text-align:center}
+.pin{letter-spacing:.5em;text-align:center;font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:22px}
 .stat span{font-size:12px;color:var(--muted)}
+.filter{display:flex;gap:6px;margin-bottom:6px}
+.filter button{flex:1;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 8px;font-size:13.5px;cursor:pointer;min-height:40px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .day-head{font-weight:700;margin:18px 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
 .day-head::after{content:"";flex:1;height:1px;background:var(--line)}
 .res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .res-head .who{font-weight:700}
 .res-head .when{font-size:13px;color:var(--muted)}
+.res-head a{color:var(--main-deep)}
 .status{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:700;white-space:nowrap}
 .st-new{background:var(--main-soft);color:var(--main-deep)}
 .st-ready{background:var(--warn-soft);color:var(--warn)}
 .st-done{background:var(--ok-soft);color:var(--ok)}
 .st-cancel{background:#eee;color:#777}
-.res-items{font-size:13.5px;margin:8px 0;padding-left:1.1em}
-.res-actions{display:flex;gap:6px;flex-wrap:wrap}
+.res-items{font-size:14px;margin:8px 0;padding-left:1.1em}
+.res-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.res-actions .btn{padding:6px 2px;font-size:12.5px}
 .cancelled{opacity:.55}
 .select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;margin-bottom:12px}
 .prep-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .prep-row:last-child{border-bottom:0}
-.prep-row .n{font-size:22px;font-weight:700;color:var(--main-deep);white-space:nowrap}
+.prep-row .n{font-size:24px;font-weight:700;color:var(--main-deep);white-space:nowrap}
 .prep-row small{color:var(--muted);display:block}
 .switch{position:relative;width:52px;height:30px;flex:0 0 auto}
 .switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;cursor:pointer;z-index:1}
@@ -163,14 +177,30 @@ footer a{color:var(--muted)}
 .switch span::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .switch input:checked+span{background:var(--ok)}
 .switch input:checked+span::after{left:25px}
-.prod-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.prod-row:last-child{border-bottom:0}
-.hol-add{display:flex;gap:8px}
-.hol-add .in{flex:1}
-.mail{background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13.5px;overflow:hidden}
-.mail .mh{background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.6}
-.mail .mh span{color:var(--muted);display:inline-block;width:52px}
-.mail pre{margin:0;padding:14px;white-space:pre-wrap;font-family:inherit;line-height:1.8}
+.ap{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ap:last-child{border-bottom:0}
+.ap .t{flex:1;min-width:0}
+.ap small{color:var(--muted);display:block;line-height:1.5}
+.ap .sw-label{font-size:11px;color:var(--muted);text-align:center;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:15px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--main);color:#fff;border-color:var(--main);font-weight:700}
+.chips.closed button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.size-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.size-row .in{padding:10px}
+.size-row .lbl{flex:1.2}
+.size-row .pr{flex:1}
+.size-row .x{flex:0 0 40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.yen-in{position:relative}
+.yen-in::before{content:"¥";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.yen-in .in{padding-left:24px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.stepper output{font-size:20px;font-weight:700;min-width:40px;text-align:center}
+.form-actions{display:flex;gap:10px;margin-top:16px}
+.form-actions .btn{flex:1}
+.saving{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;border-radius:99px;padding:6px 16px;font-size:13px;z-index:9}
+.help{font-size:12.5px;color:var(--muted);margin:4px 0 0}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .hidden{display:none!important}
 </style>
@@ -218,12 +248,11 @@ footer a{color:var(--muted)}
       <li data-s="1">受け取り日時</li><li data-s="2">パンをえらぶ</li><li data-s="3">お客さま情報</li><li data-s="4">確認</li>
     </ol>
 
-    <!-- STEP1 日時 -->
     <section id="step1">
       <h2 class="round">いつ受け取りますか？</h2>
       <p class="lead" id="leadText"></p>
       <div class="card">
-        <div class="row-label">日付（グレーは定休日・臨時休業日）</div>
+        <div class="row-label">日付（グレーはお休み）</div>
         <div class="dates" id="dates"></div>
       </div>
       <div class="card">
@@ -233,7 +262,6 @@ footer a{color:var(--muted)}
       </div>
     </section>
 
-    <!-- STEP2 パン -->
     <section id="step2" class="hidden">
       <h2 class="round">パンをえらぶ</h2>
       <p class="lead">天然酵母でじっくり発酵させて焼いています。数に限りがあるため、ご予約できる数は日ごとに決まっています。</p>
@@ -241,7 +269,6 @@ footer a{color:var(--muted)}
       <div id="productList"></div>
     </section>
 
-    <!-- STEP3 情報 -->
     <section id="step3" class="hidden">
       <h2 class="round">お客さま情報</h2>
       <p class="lead">確認メールをお送りします。急なご連絡はお電話でさせていただきます。</p>
@@ -261,7 +288,6 @@ footer a{color:var(--muted)}
       </div>
     </section>
 
-    <!-- STEP4 確認 -->
     <section id="step4" class="hidden">
       <h2 class="round">ご予約内容の確認</h2>
       <p class="lead">内容をご確認のうえ、「予約を確定する」を押してください。</p>
@@ -270,7 +296,6 @@ footer a{color:var(--muted)}
       <div class="err" id="e-submit" style="text-align:center"></div>
     </section>
 
-    <!-- 完了 -->
     <section id="stepDone" class="hidden">
       <div class="card done">
         <div class="mark">✓</div>
@@ -298,46 +323,91 @@ footer a{color:var(--muted)}
   </footer>
 </div>
 
-<!-- ================= オーナー画面（デモ） ================= -->
+<!-- ================= オーナー画面 ================= -->
 <div id="admin" class="hidden">
-  <div class="admin-top"><div class="wrap"><h1>オーナー画面（デモ）</h1><a href="#">お客さま画面へ</a></div></div>
-  <main class="wrap">
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="list" aria-selected="true">予約一覧</button>
-      <button role="tab" data-tab="prep" aria-selected="false">仕込み数</button>
-      <button role="tab" data-tab="prod" aria-selected="false">商品・休業日</button>
-      <button role="tab" data-tab="mail" aria-selected="false">通知メール</button>
-    </div>
+  <div class="admin-top"><div class="wrap"><h1>トヰチ屋 予約管理</h1><div><button id="custBtn">お客さま画面</button> <button id="logoutBtn" class="hidden">ログアウト</button></div></div></div>
 
+  <!-- ログイン -->
+  <main class="wrap" id="loginView">
+    <div class="card login">
+      <h2 class="round" style="margin-top:0">暗証番号を入力</h2>
+      <p class="lead">このスマホでは、次からは入力なしで開けます。</p>
+      <input class="in pin" id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" aria-label="暗証番号">
+      <div class="err" id="e-pin"></div>
+      <button class="btn btn-primary btn-block" id="loginBtn" style="margin-top:8px">ひらく</button>
+      <p class="help" id="pinHint"></p>
+    </div>
+  </main>
+
+  <main class="wrap admin-main hidden" id="adminView">
+    <!-- 予約 -->
     <section data-panel="list">
       <div class="stats" id="stats"></div>
+      <div class="filter" id="resFilter">
+        <button data-f="today" aria-pressed="false">今日</button><button data-f="tomorrow" aria-pressed="false">明日</button><button data-f="all" aria-pressed="true">これから全部</button>
+      </div>
       <div id="resList"></div>
-      <button class="btn btn-ghost btn-block btn-sm" id="resetBtn" style="margin-top:12px">デモデータを初期状態に戻す</button>
+      <button class="btn btn-ghost btn-block btn-sm hidden" id="resetBtn" style="margin-top:20px">デモデータを初期状態に戻す</button>
     </section>
 
+    <!-- 仕込み数 -->
     <section data-panel="prep" class="hidden">
-      <p class="lead">選んだ日に、予約分として何を何個用意すればよいかの合計です（キャンセルは除く）。<br>本番では前日の夕方に、この内容をメールでお届けできます。</p>
+      <h2 class="round">仕込み数</h2>
+      <p class="lead">予約分として、何を何個用意すればいいかの合計です（キャンセルは除く）。</p>
       <select class="select" id="prepDate" aria-label="日付"></select>
       <div class="card" id="prepList"></div>
     </section>
 
+    <!-- 商品 -->
     <section data-panel="prod" class="hidden">
-      <p class="lead">オフにすると、お客さま画面で「予約受付停止中」になります。本番ではスプレッドシートのチェック欄で切り替えます。</p>
-      <div class="card" id="prodAdmin"></div>
-      <h2 class="round" style="font-size:16px">臨時休業日</h2>
-      <p class="lead">登録した日は予約できなくなります（定休日：火・金）。</p>
-      <div class="card">
-        <div class="hol-add"><input class="in" type="date" id="holInput" aria-label="臨時休業日"><button class="btn btn-primary" id="holAdd">追加</button></div>
-        <ul class="lines" id="holList" style="margin-top:8px"></ul>
+      <div id="prodListView">
+        <h2 class="round">商品</h2>
+        <p class="lead">右のスイッチをオフにすると、その商品は予約できなくなります。内容を変えるときは商品名をタップ。</p>
+        <div class="card" id="prodAdmin"></div>
+        <button class="btn btn-primary btn-block" id="prodNew">＋ 商品を追加</button>
       </div>
+      <div id="prodEditView" class="hidden"></div>
     </section>
 
-    <section data-panel="mail" class="hidden">
-      <p class="lead">予約が入ると、オーナーさまにこのようなメールが届きます（最新の予約を表示）。</p>
-      <div id="mailPreview"></div>
+    <!-- お休み・設定 -->
+    <section data-panel="shop" class="hidden">
+      <h2 class="round">お休みの日</h2>
+      <p class="lead">臨時のお休みを追加すると、その日は予約できなくなります。</p>
+      <div class="card">
+        <div style="display:flex;gap:8px"><input class="in" type="date" id="holInput" aria-label="お休みの日" style="flex:1"><button class="btn btn-primary" id="holAdd">追加</button></div>
+        <ul class="lines" id="holList" style="margin-top:8px"></ul>
+      </div>
+
+      <h2 class="round">定休日</h2>
+      <div class="card">
+        <div class="chips closed" id="closedDays"></div>
+        <p class="help">黒い曜日がお休みです。</p>
+      </div>
+
+      <h2 class="round">予約のしめきり</h2>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px">受け取りの前日 <select class="select" id="cutoff" style="width:auto;margin:0"></select> まで</div>
+      </div>
+
+      <h2 class="round">受け取り時間帯</h2>
+      <div class="card">
+        <ul class="lines" id="slotList"></ul>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:10px">
+          <select class="select" id="slotFrom" style="margin:0" aria-label="開始"></select>〜<select class="select" id="slotTo" style="margin:0" aria-label="終了"></select>
+          <button class="btn btn-primary btn-sm" id="slotAdd" style="flex:0 0 auto">追加</button>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>※試作品のため、データはこの端末のブラウザ内にのみ保存されます。</footer>
+
+  <nav class="tabbar hidden" id="tabbar" role="tablist">
+    <div class="wrap">
+      <button role="tab" data-tab="list" aria-selected="true"><span class="ic">📋</span>予約</button>
+      <button role="tab" data-tab="prep" aria-selected="false"><span class="ic">🥖</span>仕込み数</button>
+      <button role="tab" data-tab="prod" aria-selected="false"><span class="ic">🏷️</span>商品</button>
+      <button role="tab" data-tab="shop" aria-selected="false"><span class="ic">📅</span>お休み・設定</button>
+    </div>
+  </nav>
 </div>
 
 <script>
@@ -345,111 +415,151 @@ footer a{color:var(--muted)}
   "use strict";
 
   // ======================================================================
-  //  設定（すべて仮。オーナーさまに確認して決める）
+  //  設定
   // ======================================================================
   // 本番化したら Google Apps Script の URL を入れる。空のあいだはデモモード。
-  const API_URL = "";
+  const API_URL    = "";
+  const DEMO_PIN   = "1234";   // デモ用の暗証番号（本番は Code.gs 側で設定）
+  const RANGE_DAYS = 14;       // 何日先まで予約できるか
+  const MAX_QTY    = 9;        // 1商品あたりの最大個数
+  const SLICE_DEFAULT = ["切らない","6枚切り","8枚切り"];
 
-  const SHOP_NAME   = "天然酵母ベーカリー トヰチ屋";
-  const SLOTS       = ["7:00〜9:00","9:00〜11:00","11:00〜13:00","13:00〜16:00"];
-  const OPEN_DAYS   = [0,1,3,4,6];  // 日月水木土（定休：火・金）
-  const CUTOFF_HOUR = 12;           // 受け取り日の前日 12時までに予約
-  const RANGE_DAYS  = 14;           // 何日先まで予約できるか
-  const MAX_QTY     = 9;            // 1商品あたりの最大個数
-
-  // 仮の商品データ（本番ではスプレッドシート「商品」シートから読み込み）
-  //  limit: 1日に予約で受ける上限 / days: 焼く曜日（null＝毎営業日）
-  const DEMO_PRODUCTS = [
+  // デモの初期データ（すべて仮。本番ではオーナー画面から登録する）
+  function seedProducts(){ return [
     { id:"kaku", cat:"食パン", name:"天然酵母の角食パン", desc:"自家製酵母でじっくり発酵。もっちり、ほんのり甘い毎日の食パン。",
-      tags:["人気"], opt:{label:"スライス",choices:["切らない","6枚切り","8枚切り"]}, sizes:[{label:"1斤",price:480},{label:"2斤",price:940}], limit:8, days:null, active:true },
+      opt:{label:"スライス",choices:SLICE_DEFAULT.slice()}, sizes:[{label:"1斤",price:480},{label:"2斤",price:940}], limit:8, days:null, active:true },
     { id:"raisin", cat:"食パン", name:"レーズン食パン", desc:"ラム酒に漬けたレーズンをたっぷり。トーストすると香りが立ちます。",
-      tags:[], opt:{label:"スライス",choices:["切らない","6枚切り","8枚切り"]}, sizes:[{label:"1斤",price:620}], limit:4, days:[3,6], active:true },
+      opt:{label:"スライス",choices:SLICE_DEFAULT.slice()}, sizes:[{label:"1斤",price:620}], limit:4, days:[3,6], active:true },
     { id:"campagne", cat:"ハード系", name:"カンパーニュ", desc:"全粒粉とライ麦入り。噛むほどに味わい深い、食事に合うパン。",
-      tags:["日持ちする"], opt:{label:"スライス",choices:["切らない","スライスする"]}, sizes:[{label:"ホール",price:880},{label:"ハーフ",price:460}], limit:4, days:[0,4,6], active:true },
+      opt:{label:"スライス",choices:["切らない","スライスする"]}, sizes:[{label:"ホール",price:880},{label:"ハーフ",price:460}], limit:4, days:[0,4,6], active:true },
     { id:"croissant", cat:"ヴィエノワズリー", name:"クロワッサン", desc:"発酵バターを折り込んだ、さっくり軽い食感。",
-      tags:[], opt:null, sizes:[{label:"1個",price:260}], limit:20, days:null, active:true },
+      opt:null, sizes:[{label:"1個",price:260}], limit:20, days:null, active:true },
     { id:"applepie", cat:"季節限定", name:"りんごのパイ", desc:"りんごを甘さ控えめに煮て、パイで包みました。",
-      tags:["季節限定"], opt:null, sizes:[{label:"1個",price:380}], limit:10, days:null, active:true }
-  ];
+      opt:null, sizes:[{label:"1個",price:380}], limit:10, days:null, active:true }
+  ]; }
+  const seedSettings = () => ({ closedDays:[2,5], cutoff:12, slots:["7:00〜9:00","9:00〜11:00","11:00〜13:00","13:00〜16:00"] });
 
   // ======================================================================
   //  util
   // ======================================================================
   const $ = s => document.querySelector(s);
-  const yen = n => "¥" + n.toLocaleString("ja-JP");
+  const yen = n => "¥" + Number(n).toLocaleString("ja-JP");
   const WD = ["日","月","火","水","木","金","土"];
+  const MON_FIRST = [1,2,3,4,5,6,0];
   function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
   function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function parseYmd(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
   function jpDate(s){ const x=parseYmd(s); return `${x.getMonth()+1}月${x.getDate()}日（${WD[x.getDay()]}）`; }
-  function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  const daysText = days => days ? days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>WD[d]).join("・") : "";
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  const daysText = days => days ? MON_FIRST.filter(d=>days.includes(d)).map(d=>WD[d]).join("・") : "";
   const itemText = i => `${i.size}${i.opt?"・"+i.opt:""}`;
+  // 日本時間の「いま」（スマホの時計が海外設定でも、しめきり判定をお店と合わせる）
+  function nowJp(){ const o={}; new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value); return new Date(+o.year,+o.month-1,+o.day,+o.hour,+o.minute); }
+  const todayYmd = () => ymd(nowJp());
+  const clone = o => JSON.parse(JSON.stringify(o));
 
-  // 受け取りできる最初の日（前日 CUTOFF_HOUR 時まで）
-  function firstDay(now){ return addDays(new Date(now.getFullYear(),now.getMonth(),now.getDate()), now.getHours()<CUTOFF_HOUR ? 1 : 2); }
+  let tt; function toast(msg){
+    let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast"; el.setAttribute("role","status");
+      el.style.cssText="position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:20;transition:opacity .3s;max-width:90vw;text-align:center";
+      document.body.appendChild(el);}
+    el.textContent=msg; el.style.opacity="1"; clearTimeout(tt); tt=setTimeout(()=>el.style.opacity="0",1800);
+  }
 
   // ======================================================================
-  //  データ（デモ：端末内保存 / 本番：Apps Script）
+  //  データの出し入れ（デモ：この端末内 / 本番：Apps Script）
   // ======================================================================
   const DEMO = !API_URL;
-  const KEY = "toichiya-demo-v1";
+  const KEY = "toichiya-demo-v2", PIN_KEY = "toichiya-pin";
   const mem = {};
-  function load(){ try{ const v=localStorage.getItem(KEY); if(v) return JSON.parse(v);}catch(e){} return mem.data||null; }
-  function save(d){ mem.data=d; try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
-  function nextOpen(from,skip){ let d=from, n=0; for(let i=0;i<30;i++){ if(OPEN_DAYS.includes(d.getDay())){ if(n++===skip) return d; } d=addDays(d,1);} return from; }
-  function seed(){
-    const f=firstDay(new Date()), d1=nextOpen(f,0), d2=nextOpen(f,1), hol=nextOpen(f,5);
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } }
+  function lsSet(k,v){ mem[k]=v; try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} }
+
+  function nextOpen(from,skip,closed){ let d=from,n=0; for(let i=0;i<30;i++){ if(!closed.includes(d.getDay())){ if(n++===skip) return d; } d=addDays(d,1);} return from; }
+  function seedDemo(){
+    const settings=seedSettings(), f=firstDay(nowJp(),settings.cutoff);
+    const d1=nextOpen(f,0,settings.closedDays), d2=nextOpen(f,1,settings.closedDays), hol=nextOpen(f,5,settings.closedDays);
+    const S=settings.slots;
     return {
-      inactive:{}, holidays:[ymd(hol)],
+      products:seedProducts(), settings, holidays:[ymd(hol)],
       reservations:[
-        { no:"T-0001", createdAt:addDays(new Date(),-1).toISOString(), date:ymd(d1), slot:SLOTS[0], name:"赤間 さくら", tel:"090-0000-0001", email:"sakura@example.com", memo:"",
-          items:[{pid:"kaku",size:"1斤",opt:"6枚切り",qty:1,price:480},{pid:"croissant",size:"1個",opt:"",qty:3,price:260}], status:"ready" },
-        { no:"T-0002", createdAt:new Date().toISOString(), date:ymd(d1), slot:SLOTS[2], name:"宗像 健", tel:"090-0000-0002", email:"ken@example.com", memo:"手提げ袋をお願いします",
-          items:[{pid:"kaku",size:"2斤",opt:"切らない",qty:1,price:940},{pid:"applepie",size:"1個",opt:"",qty:2,price:380}], status:"new" },
-        { no:"T-0003", createdAt:new Date().toISOString(), date:ymd(d2), slot:SLOTS[1], name:"東郷 みどり", tel:"090-0000-0003", email:"midori@example.com", memo:"",
-          items:[{pid:"kaku",size:"1斤",opt:"8枚切り",qty:2,price:480}], status:"new" }
+        { no:"T-0001", createdAt:addDays(new Date(),-1).toISOString(), date:ymd(d1), slot:S[0], name:"赤間 さくら", tel:"090-0000-0001", email:"sakura@example.com", memo:"",
+          items:[{pid:"kaku",name:"天然酵母の角食パン",size:"1斤",opt:"6枚切り",qty:1,price:480},{pid:"croissant",name:"クロワッサン",size:"1個",opt:"",qty:3,price:260}], status:"ready" },
+        { no:"T-0002", createdAt:new Date().toISOString(), date:ymd(d1), slot:S[2], name:"宗像 健", tel:"090-0000-0002", email:"ken@example.com", memo:"手提げ袋をお願いします",
+          items:[{pid:"kaku",name:"天然酵母の角食パン",size:"2斤",opt:"切らない",qty:1,price:940},{pid:"applepie",name:"りんごのパイ",size:"1個",opt:"",qty:2,price:380}], status:"new" },
+        { no:"T-0003", createdAt:new Date().toISOString(), date:ymd(d2), slot:S[1], name:"東郷 みどり", tel:"090-0000-0003", email:"midori@example.com", memo:"",
+          items:[{pid:"kaku",name:"天然酵母の角食パン",size:"1斤",opt:"8枚切り",qty:2,price:480}], status:"new" }
       ]
     };
   }
-  let db = DEMO ? (load()||seed()) : { inactive:{}, holidays:[], reservations:[] };
-  if(DEMO) save(db);
-  let products = DEMO ? DEMO_PRODUCTS : [];
-  let apiCounts = {};   // 本番：{ "2026-12-01": { kaku: 3, ... } }
-
-  const pById = id => products.find(p=>p.id===id);
-  const isActive = p => DEMO ? !db.inactive[p.id] : p.active;
-  const holidays = () => db.holidays;
-  function reservedQty(date,pid){
-    if(!DEMO) return (apiCounts[date]&&apiCounts[date][pid])||0;
-    return db.reservations.filter(r=>r.date===date && r.status!=="cancel")
-      .reduce((a,r)=>a+r.items.filter(i=>i.pid===pid).reduce((b,i)=>b+i.qty,0),0);
+  function demoLoad(){ try{ const v=lsGet(KEY); if(v) return JSON.parse(v); }catch(e){} const d=seedDemo(); demoSave(d); return d; }
+  function demoSave(d){ lsSet(KEY, JSON.stringify(d)); }
+  function countsOf(rs){
+    const out={};
+    rs.filter(r=>r.status!=="cancel").forEach(r=>{ out[r.date]=out[r.date]||{}; r.items.forEach(i=>out[r.date][i.pid]=(out[r.date][i.pid]||0)+i.qty); });
+    return out;
   }
-  const bakesOn = (p,date) => !p.days || p.days.includes(parseYmd(date).getDay());
+  async function post(body){
+    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+    return res.json();
+  }
+
+  // お客さま画面用
+  let pub = { products:[], settings:seedSettings(), holidays:[], counts:{} };
+  async function loadPublic(){
+    if(DEMO){ const d=demoLoad(); pub={ products:d.products, settings:d.settings, holidays:d.holidays, counts:countsOf(d.reservations) }; return; }
+    pub=await (await fetch(API_URL+"?action=init")).json();
+  }
+  async function reserve(payload){
+    if(!DEMO) return post({ action:"reserve", ...payload });
+    const d=demoLoad();
+    const no="T-"+String(d.reservations.length+1).padStart(4,"0");
+    d.reservations.push({ no, createdAt:new Date().toISOString(), ...payload,
+      items:payload.items.map(i=>{ const p=d.products.find(x=>x.id===i.pid); const z=p.sizes.find(s=>s.label===i.size); return {...i,name:p.name,price:z.price}; }), status:"new" });
+    demoSave(d); return { ok:true, no };
+  }
+
+  // オーナー画面用
+  let adm=null;
+  const pin = () => lsGet(PIN_KEY)||"";
+  async function adminCall(op,extra){
+    if(DEMO){
+      if(pin()!==DEMO_PIN) return { ok:false, error:"auth" };
+      const d=demoLoad();
+      if(op==="status"){ const r=d.reservations.find(x=>x.no===extra.no); if(r) r.status=extra.status; }
+      if(op==="save"){ ["products","settings","holidays"].forEach(k=>{ if(extra[k]) d[k]=extra[k]; }); }
+      demoSave(d);
+      return { ok:true, ...clone(d) };
+    }
+    return post({ action:"admin", pin:pin(), op, ...(extra||{}) });
+  }
 
   // ======================================================================
   //  お客さま画面
   // ======================================================================
+  function firstDay(now,cutoff){ return addDays(new Date(now.getFullYear(),now.getMonth(),now.getDate()), now.getHours()<cutoff ? 1 : 2); }
   const state = { step:1, sel:{}, cart:[], date:null, slot:null };
-  function initSel(){ products.forEach(p=> state.sel[p.id] = { opt: p.opt ? p.opt.choices[0] : "", size:0, qty:1 }); }
-  initSel();
-
+  const pById = id => pub.products.find(p=>p.id===id);
+  const bakesOn = (p,date) => !p.days || p.days.includes(parseYmd(date).getDay());
+  const reservedQty = (date,pid) => (pub.counts[date]&&pub.counts[date][pid])||0;
   const inCart = pid => state.cart.filter(c=>c.pid===pid).reduce((a,c)=>a+c.qty,0);
   const remain = pid => Math.max(0, pById(pid).limit - reservedQty(state.date,pid) - inCart(pid));
+  function selOf(p){ if(!state.sel[p.id]) state.sel[p.id]={ opt:p.opt?p.opt.choices[0]:"", size:0, qty:1 }; const s=state.sel[p.id]; if(s.size>=p.sizes.length) s.size=0; if(p.opt&&!p.opt.choices.includes(s.opt)) s.opt=p.opt.choices[0]; return s; }
 
-  $("#leadText").textContent = `受け取り日の前日${CUTOFF_HOUR}時までにご予約ください。${RANGE_DAYS}日先までお選びいただけます。`;
-  $("#leadNotice").innerHTML = `ご予約は<b>受け取り日の前日${CUTOFF_HOUR}時まで</b>。`;
-
+  function renderLead(){
+    const c=pub.settings.cutoff;
+    $("#leadText").textContent = `受け取り日の前日${c}時までにご予約ください。${RANGE_DAYS}日先までお選びいただけます。`;
+    $("#leadNotice").innerHTML = `ご予約は<b>受け取り日の前日${c}時まで</b>。`;
+  }
   function renderDates(){
-    const f=firstDay(new Date()); let html="";
+    const f=pub.first ? parseYmd(pub.first) : firstDay(nowJp(),pub.settings.cutoff); let html="";
     for(let i=0;i<RANGE_DAYS;i++){
       const d=addDays(f,i), key=ymd(d), dow=d.getDay();
-      const hol=holidays().includes(key), open=OPEN_DAYS.includes(dow)&&!hol;
+      const hol=pub.holidays.includes(key), open=!pub.settings.closedDays.includes(dow)&&!hol;
       html+=`<button type="button" class="date ${dow===6?"sat":""} ${dow===0?"sun":""}" data-date="${key}" ${open?"":"disabled"} aria-pressed="${state.date===key}">
-        <span class="w">${d.getMonth()+1}/${WD[dow]}</span><span class="d">${d.getDate()}</span><span class="w">${hol?"臨休":(open?"":"定休")}</span></button>`;
+        <span class="w">${d.getMonth()+1}/${WD[dow]}</span><span class="d">${d.getDate()}</span><span class="w">${open?"":"休み"}</span></button>`;
     }
     $("#dates").innerHTML=html;
-    $("#slots").innerHTML=SLOTS.map(s=>`<button type="button" class="slot" data-slot="${s}" aria-pressed="${state.slot===s}">${s}</button>`).join("");
+    $("#slots").innerHTML=pub.settings.slots.map(s=>`<button type="button" class="slot" data-slot="${esc(s)}" aria-pressed="${state.slot===s}">${esc(s)}</button>`).join("");
   }
   $("#dates").addEventListener("click",e=>{
     const b=e.target.closest("[data-date]"); if(!b||b.disabled) return;
@@ -461,21 +571,19 @@ footer a{color:var(--muted)}
   function renderProducts(){
     if(!state.date) return;
     $("#dayChip").innerHTML = `<span class="day-chip">${jpDate(state.date)} ${esc(state.slot||"")} 受け取り</span>`;
-    $("#productList").innerHTML = products.map(p=>{
-      const s=state.sel[p.id], sz=p.sizes[s.size];
+    const list = pub.products.map(p=>{
+      const s=selOf(p), sz=p.sizes[s.size];
       let block="";
-      if(!isActive(p)) block="ただいま予約受付停止中";
+      if(!p.active) block="ただいま予約受付停止中";
       else if(!bakesOn(p,state.date)) block=`この日は焼きません（${daysText(p.days)}曜日に焼いています）`;
       const left = block ? 0 : remain(p.id);
       if(!block && left===0) block = "この日のご予約分は満了しました";
       const qty=Math.min(s.qty, Math.max(1,left));
-      const tagHtml = p.tags.map(t=>`<span>${esc(t)}</span>`).join("")
-        + (p.days?`<span>${esc(daysText(p.days))}曜日のみ</span>`:"")
-        + (!block?`<span class="left ${left<=2?"few":""}">予約あと${left}個</span>`:"");
+      const tagHtml = (p.days?`<span>${esc(daysText(p.days))}曜日のみ</span>`:"") + (!block?`<span class="left ${left<=2?"few":""}">予約あと${left}個</span>`:"");
       return `<article class="card prod ${block?"off":""}">
-        <div class="prod-head"><div><div class="cat">${esc(p.cat)}</div><h3 class="round">${esc(p.name)}</h3></div>
-        <div class="price">${yen(sz.price)}<small>税込・仮価格</small></div></div>
-        <p>${esc(p.desc)}</p>
+        <div class="prod-head"><div>${p.cat?`<div class="cat">${esc(p.cat)}</div>`:""}<h3 class="round">${esc(p.name)}</h3></div>
+        <div class="price">${yen(sz.price)}<small>税込${DEMO?"・仮価格":""}</small></div></div>
+        ${p.desc?`<p>${esc(p.desc)}</p>`:""}
         <div class="tags">${tagHtml}</div>
         ${block ? `<span class="off-badge">${esc(block)}</span>` : `
         ${p.sizes.length>1?`<div class="row-label">サイズ</div><div class="seg" data-pid="${p.id}" data-k="size">
@@ -487,14 +595,14 @@ footer a{color:var(--muted)}
           <button class="btn btn-primary" data-add="${p.id}">予約に入れる</button>
         </div>`}
       </article>`;
-    }).join("") + renderCartList();
+    }).join("");
+    $("#productList").innerHTML = (list || `<div class="empty">ただいま予約できるパンはありません</div>`) + renderCartList();
   }
   function renderCartList(){
     if(!state.cart.length) return "";
-    return `<div class="card"><div class="row-label">ご予約のパン</div><ul class="lines">${state.cart.map((c,i)=>{
-      const p=pById(c.pid);
-      return `<li><span>${esc(p.name)}<br><small>${esc(itemText(c))} × ${c.qty}</small></span>
-      <span style="text-align:right">${yen(c.price*c.qty)}<br><button class="btn btn-ghost btn-sm" data-del="${i}">取り消す</button></span></li>`;}).join("")}</ul></div>`;
+    return `<div class="card"><div class="row-label">ご予約のパン</div><ul class="lines">${state.cart.map((c,i)=>
+      `<li><span>${esc(pById(c.pid).name)}<br><small>${esc(itemText(c))} × ${c.qty}</small></span>
+      <span style="text-align:right">${yen(c.price*c.qty)}<br><button class="btn btn-ghost btn-sm" data-del="${i}">取り消す</button></span></li>`).join("")}</ul></div>`;
   }
   $("#productList").addEventListener("click", e=>{
     const b=e.target.closest("button"); if(!b||b.disabled) return;
@@ -502,7 +610,7 @@ footer a{color:var(--muted)}
     if(seg){ const s=state.sel[seg.dataset.pid]; s[seg.dataset.k] = seg.dataset.k==="size" ? Number(b.dataset.v) : b.dataset.v; return renderProducts(); }
     if(b.dataset.q){ const s=state.sel[b.dataset.pid]; const max=Math.min(MAX_QTY,remain(b.dataset.pid)); s.qty=Math.min(max,Math.max(1,s.qty+Number(b.dataset.q))); return renderProducts(); }
     if(b.dataset.add){
-      const p=pById(b.dataset.add), s=state.sel[p.id], z=p.sizes[s.size];
+      const p=pById(b.dataset.add), s=selOf(p), z=p.sizes[s.size];
       const qty=Math.min(s.qty, remain(p.id)); if(qty<1) return;
       const ex=state.cart.find(c=>c.pid===p.id && c.opt===s.opt && c.size===z.label);
       if(ex) ex.qty+=qty; else state.cart.push({pid:p.id,size:z.label,opt:s.opt,qty,price:z.price});
@@ -548,7 +656,7 @@ footer a{color:var(--muted)}
     if(state.step==="done"){ bar.classList.add("hidden"); return; }
     bar.classList.remove("hidden");
     $("#cartSum").innerHTML = state.step===1
-      ? (state.date ? `受け取り<b style="font-size:15px">${jpDate(state.date)}</b>` : `受け取り日<b style="font-size:15px">未選択</b>`)
+      ? `受け取り日<b style="font-size:15px">${state.date?jpDate(state.date):"未選択"}</b>`
       : (state.cart.length ? `${count()}点<b>${yen(total())}</b>` : `まだ選ばれていません<b>${yen(0)}</b>`);
     const back = state.step>1 ? `<button class="btn btn-ghost" data-nav="-1">戻る</button>` : "";
     const label = state.step===4 ? (state.sending?"送信中…":"予約を確定する") : "次へ";
@@ -569,7 +677,7 @@ footer a{color:var(--muted)}
     $(n==="done"?"#stepDone":"#step"+n).classList.remove("hidden");
     $("#steps").classList.toggle("hidden", n==="done");
     document.querySelectorAll("#steps li").forEach(li=>{ const s=Number(li.dataset.s); li.className = s===n?"on":(s<n?"past":""); });
-    if(n===1) renderDates();
+    if(n===1){ renderLead(); renderDates(); }
     if(n===2) renderProducts();
     if(n===4) renderConfirm();
     renderBar();
@@ -577,144 +685,293 @@ footer a{color:var(--muted)}
   }
 
   async function submit(){
-    const f=info();
     if($("#website").value) return; // スパム対策（人間には見えない欄）
-    const items=state.cart.map(c=>({...c}));
-    if(DEMO){
-      const no="T-"+String(db.reservations.length+1).padStart(4,"0");
-      db.reservations.push({ no, createdAt:new Date().toISOString(), date:state.date, slot:state.slot, ...f, items, status:"new" });
-      save(db);
-      return finish(no, "確認メールをお送りしました（※試作品のため実際には送信されません）。");
-    }
     state.sending=true; renderBar();
     try{
-      const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-        body:JSON.stringify({ date:state.date, slot:state.slot, ...f, website:"", items:items.map(i=>({pid:i.pid,size:i.size,opt:i.opt,qty:i.qty})) })});
-      const j=await res.json();
+      const j=await reserve({ date:state.date, slot:state.slot, ...info(), website:"", items:state.cart.map(i=>({pid:i.pid,size:i.size,opt:i.opt,qty:i.qty})) });
       if(!j.ok) throw new Error(j.error||"送信できませんでした");
-      finish(j.no, "確認メールをお送りしました。届かない場合はお電話でお問い合わせください。");
+      $("#doneNum").textContent=j.no;
+      $("#doneText").textContent=(DEMO?"確認メールをお送りしました（※試作品のため実際には送信されません）。":"確認メールをお送りしました。届かない場合はお電話でお問い合わせください。")+" 焼きたてをご用意してお待ちしています。";
+      go("done");
     }catch(err){
-      $("#e-submit").textContent = "ご予約を確定できませんでした："+err.message+"（お手数ですがお電話 0940-35-5575 でもご予約いただけます）";
-      await loadApi().catch(()=>{});
+      $("#e-submit").textContent = "ご予約を確定できませんでした："+err.message+"（お電話 0940-35-5575 でもご予約いただけます）";
+      await loadPublic().catch(()=>{});
     }finally{ state.sending=false; renderBar(); }
   }
-  function finish(no,text){ $("#doneNum").textContent=no; $("#doneText").textContent=text+" 焼きたてをご用意してお待ちしています。"; go("done"); }
-  $("#againBtn").addEventListener("click",()=>{
-    state.cart=[]; state.date=null; state.slot=null;
+  $("#againBtn").addEventListener("click",async()=>{
+    state.cart=[]; state.date=null; state.slot=null; state.sel={};
     ["name","tel","email","memo"].forEach(id=>$("#"+id).value="");
-    initSel(); go(1);
+    await loadPublic().catch(()=>{}); go(1);
   });
 
-  let tt; function toast(msg){
-    let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast"; el.setAttribute("role","status");
-      el.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9;transition:opacity .3s;max-width:90vw;text-align:center";
-      document.body.appendChild(el);}
-    el.textContent=msg; el.style.opacity="1"; clearTimeout(tt); tt=setTimeout(()=>el.style.opacity="0",1800);
+  // ======================================================================
+  //  オーナー画面（スマホだけで完結）
+  // ======================================================================
+  const ST = { new:{label:"受付",cls:"st-new"}, ready:{label:"準備済",cls:"st-ready"}, done:{label:"渡した",cls:"st-done"}, cancel:{label:"キャンセル",cls:"st-cancel"} };
+  const ui = { tab:"list", filter:"all", edit:null };
+  const sumOf = r => r.items.reduce((a,i)=>a+i.price*i.qty,0);
+  const nameOf = i => { const p=adm&&adm.products.find(x=>x.id===i.pid); return p?p.name:(i.name||i.pid); };
+
+  function showLogin(msg){
+    $("#loginView").classList.remove("hidden"); $("#adminView").classList.add("hidden"); $("#tabbar").classList.add("hidden"); $("#logoutBtn").classList.add("hidden");
+    $("#e-pin").textContent=msg||""; $("#pinIn").value="";
+    $("#pinHint").textContent = DEMO ? `デモの暗証番号は ${DEMO_PIN} です。` : "暗証番号がわからないときは、作った人に連絡してください。";
+  }
+  async function openAdmin(){
+    if(!pin()) return showLogin();
+    let j; try{ j=await adminCall("load"); }catch(e){ return showLogin("通信できませんでした。電波のよいところでもう一度。"); }
+    if(!j.ok){ if(j.error==="auth"){ lsSet(PIN_KEY,null); return showLogin("暗証番号がちがいます"); } return showLogin(j.error); }
+    adm=j;
+    $("#loginView").classList.add("hidden"); $("#adminView").classList.remove("hidden"); $("#tabbar").classList.remove("hidden"); $("#logoutBtn").classList.remove("hidden");
+    renderAdmin();
+  }
+  $("#loginBtn").addEventListener("click",()=>{ const v=$("#pinIn").value.trim(); if(!v) return; lsSet(PIN_KEY,v); openAdmin(); });
+  $("#pinIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#loginBtn").click(); });
+  $("#logoutBtn").addEventListener("click",()=>{ lsSet(PIN_KEY,null); adm=null; showLogin(); });
+  $("#custBtn").addEventListener("click",()=>{ location.hash=""; });
+
+  // 保存（画面はすぐ変えて、裏で保存）
+  let savingEl;
+  async function persist(op,extra,okMsg){
+    if(!savingEl){ savingEl=document.createElement("div"); savingEl.className="saving"; document.body.appendChild(savingEl); }
+    savingEl.textContent="保存中…"; savingEl.style.background="var(--muted)"; savingEl.classList.remove("hidden");
+    try{
+      const j=await adminCall(op,extra);
+      if(!j.ok){ if(j.error==="auth"){ lsSet(PIN_KEY,null); savingEl.classList.add("hidden"); return showLogin("もう一度ログインしてください"); } throw new Error(j.error); }
+      adm=j; renderAdmin();
+      savingEl.textContent=okMsg||"保存しました"; savingEl.style.background="var(--ok)";
+    }catch(e){
+      savingEl.textContent="保存できませんでした。もう一度お試しください"; savingEl.style.background="var(--ng)";
+      openAdmin();
+    }
+    clearTimeout(savingEl._t); savingEl._t=setTimeout(()=>savingEl.classList.add("hidden"),1600);
   }
 
-  // ======================================================================
-  //  オーナー画面（デモのみ。本番はスプレッドシートで管理）
-  // ======================================================================
-  const ST = { new:{label:"受付",cls:"st-new"}, ready:{label:"準備済",cls:"st-ready"}, done:{label:"受け渡し済",cls:"st-done"}, cancel:{label:"キャンセル",cls:"st-cancel"} };
-  const sumOf = r => r.items.reduce((a,i)=>a+i.price*i.qty,0);
-  const nameOf = pid => (pById(pid)||{name:pid}).name;
-
   function renderAdmin(){
-    const rs=[...db.reservations].sort((a,b)=>(a.date+SLOTS.indexOf(a.slot)).localeCompare(b.date+SLOTS.indexOf(b.slot)));
-    const c=k=>db.reservations.filter(r=>r.status===k).length;
-    $("#stats").innerHTML=`<div class="stat"><b>${c("new")}</b><span>受付</span></div><div class="stat"><b>${c("ready")}</b><span>準備済</span></div><div class="stat"><b>${c("done")}</b><span>受け渡し済</span></div>`;
+    document.querySelectorAll("#tabbar [data-tab]").forEach(x=>x.setAttribute("aria-selected", x.dataset.tab===ui.tab));
+    document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("hidden", p.dataset.panel!==ui.tab));
+    $("#resetBtn").classList.toggle("hidden",!DEMO);
+    renderResList(); renderPrep(); renderProdAdmin(); renderShop();
+  }
+  $("#tabbar").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; ui.tab=b.dataset.tab; ui.edit=null; renderAdmin(); window.scrollTo(0,0); });
+
+  // ---- 予約 ----
+  function renderResList(){
+    const t=todayYmd(), tm=ymd(addDays(nowJp(),1));
+    const up=adm.reservations.filter(r=>r.date>=t);
+    const c=k=>up.filter(r=>r.status===k).length;
+    $("#stats").innerHTML=`<div class="stat"><b>${c("new")}</b><span>受付</span></div><div class="stat"><b>${c("ready")}</b><span>準備済</span></div><div class="stat"><b>${up.filter(r=>r.date===t&&r.status!=="cancel").length}</b><span>今日の受け取り</span></div>`;
+    document.querySelectorAll("#resFilter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===ui.filter));
+    const rs=up.filter(r=> ui.filter==="today"?r.date===t : ui.filter==="tomorrow"?r.date===tm : true)
+      .sort((a,b)=>a.date===b.date ? adm.settings.slots.indexOf(a.slot)-adm.settings.slots.indexOf(b.slot) : a.date.localeCompare(b.date));
     let last="", html="";
     rs.forEach(r=>{
       if(r.date!==last){ html+=`<div class="day-head">${jpDate(r.date)}</div>`; last=r.date; }
-      html+=`<div class="card ${r.status==="cancel"?"cancelled":""}"><div class="res-head"><div><div class="when">${esc(r.slot)}</div><div class="who">${esc(r.name)} 様 <small style="color:var(--muted);font-weight:400">${esc(r.no)}</small></div><div class="when">📞 ${esc(r.tel)}</div></div>
+      html+=`<div class="card ${r.status==="cancel"?"cancelled":""}"><div class="res-head"><div><div class="when">${esc(r.slot)}</div><div class="who">${esc(r.name)} 様 <small style="color:var(--muted);font-weight:400">${esc(r.no)}</small></div><div class="when">📞 <a href="tel:${esc(r.tel.replace(/[^0-9+]/g,""))}">${esc(r.tel)}</a></div></div>
         <span class="status ${ST[r.status].cls}">${ST[r.status].label}</span></div>
-        <ul class="res-items">${r.items.map(i=>`<li>${esc(nameOf(i.pid))}（${esc(itemText(i))}）× ${i.qty}</li>`).join("")}</ul>
+        <ul class="res-items">${r.items.map(i=>`<li>${esc(nameOf(i))}（${esc(itemText(i))}）× ${i.qty}</li>`).join("")}</ul>
         ${r.memo?`<div class="info-note" style="margin:0 0 8px">💬 ${esc(r.memo)}</div>`:""}
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${yen(sumOf(r))}</b>
-          <div class="res-actions">${Object.entries(ST).map(([k,v])=>`<button class="btn btn-sm ${r.status===k?"btn-primary":"btn-ghost"}" data-no="${r.no}" data-st="${k}">${v.label}</button>`).join("")}</div>
-        </div></div>`;
+        <b>${yen(sumOf(r))}</b>
+        <div class="res-actions">${Object.entries(ST).map(([k,v])=>`<button class="btn btn-sm ${r.status===k?"btn-primary":"btn-ghost"}" data-no="${esc(r.no)}" data-st="${k}">${v.label}</button>`).join("")}</div>
+        </div>`;
     });
-    $("#resList").innerHTML = html || `<div class="empty">まだ予約はありません</div>`;
-
-    // 仕込み数
-    const dates=[...new Set(db.reservations.filter(r=>r.status!=="cancel").map(r=>r.date))].sort();
-    const cur=$("#prepDate").value;
-    $("#prepDate").innerHTML = dates.length ? dates.map(d=>`<option value="${d}" ${d===cur?"selected":""}>${jpDate(d)}</option>`).join("") : `<option>予約のある日はありません</option>`;
-    renderPrep();
-
-    // 商品
-    $("#prodAdmin").innerHTML = products.map(p=>`<div class="prod-row"><div><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${p.sizes.map(z=>z.label+" "+yen(z.price)).join(" / ")}・1日 ${p.limit}個まで${p.days?"・"+daysText(p.days)+"曜":""}</small></div>
-      <label class="switch" aria-label="${esc(p.name)} 予約受付"><input type="checkbox" data-act="${p.id}" ${db.inactive[p.id]?"":"checked"}><span></span></label></div>`).join("");
-    const hs=[...db.holidays].sort();
-    $("#holList").innerHTML = hs.length ? hs.map(h=>`<li><span>${jpDate(h)}</span><button class="btn btn-ghost btn-sm" data-hol="${h}">削除</button></li>`).join("") : `<li><span style="color:var(--muted)">登録なし</span></li>`;
-
-    // メール
-    const r=[...db.reservations].sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0];
-    $("#mailPreview").innerHTML = r ? `<div class="mail"><div class="mh"><span>件名</span>【パンのご予約】${jpDate(r.date)} ${esc(r.slot)} ${esc(r.name)}様<br><span>宛先</span>オーナーさまのGmail</div>
-<pre>新しいご予約が入りました。
-
-■ 予約番号：${esc(r.no)}
-■ 受け取り：${jpDate(r.date)} ${esc(r.slot)}
-■ お名前　：${esc(r.name)} 様
-■ 電話　　：${esc(r.tel)}
-■ メール　：${esc(r.email)}
-
-■ ご予約のパン
-${r.items.map(i=>`・${esc(nameOf(i.pid))}（${esc(itemText(i))}）× ${i.qty}　${yen(i.price*i.qty)}`).join("\n")}
-合計：${yen(sumOf(r))}（受け取り時にお支払い）
-${r.memo?"\n■ ご要望\n"+esc(r.memo)+"\n":""}
-予約一覧（スプレッドシート）で状態を更新できます。</pre></div>` : `<div class="empty">予約がありません</div>`;
+    $("#resList").innerHTML = html || `<div class="empty">${ui.filter==="today"?"今日":ui.filter==="tomorrow"?"明日":"これから"}の予約はありません</div>`;
   }
+  $("#resFilter").addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(!b) return; ui.filter=b.dataset.f; renderResList(); });
+  $("#resList").addEventListener("click",e=>{
+    const b=e.target.closest("[data-st]"); if(!b) return;
+    const r=adm.reservations.find(x=>x.no===b.dataset.no); if(!r||r.status===b.dataset.st) return;
+    if(b.dataset.st==="cancel" && !confirm(`${r.name} 様の予約をキャンセルにしますか？\n（お客さまへの連絡はお電話でお願いします）`)) return;
+    r.status=b.dataset.st; renderResList();
+    persist("status",{no:r.no,status:r.status});
+  });
+  $("#resetBtn").addEventListener("click",()=>{ if(confirm("デモデータを初期状態に戻しますか？")){ demoSave(seedDemo()); openAdmin(); }});
+
+  // ---- 仕込み数 ----
   function renderPrep(){
-    const d=$("#prepDate").value;
-    const rs=db.reservations.filter(r=>r.date===d && r.status!=="cancel");
-    if(!rs.length){ $("#prepList").innerHTML=`<div class="empty">この日の予約はありません</div>`; return; }
+    const t=todayYmd();
+    const dates=[...new Set(adm.reservations.filter(r=>r.status!=="cancel"&&r.date>=t).map(r=>r.date))].sort();
+    const cur=$("#prepDate").value;
+    const sel = dates.includes(cur) ? cur : (dates.find(d=>d>t) || dates[0]);
+    $("#prepDate").innerHTML = dates.length ? dates.map(d=>`<option value="${d}" ${d===sel?"selected":""}>${jpDate(d)}${d===t?"（今日）":""}</option>`).join("") : `<option value="">予約のある日はありません</option>`;
+    const rs=adm.reservations.filter(r=>r.date===sel && r.status!=="cancel");
+    if(!rs.length){ $("#prepList").innerHTML=`<div class="empty">予約はありません</div>`; return; }
     const g={};
     rs.forEach(r=>r.items.forEach(i=>{
-      const k=i.pid+"|"+i.size; g[k]=g[k]||{pid:i.pid,size:i.size,n:0,opt:{}};
+      const k=i.pid+"|"+i.size; g[k]=g[k]||{i,n:0,opt:{}};
       g[k].n+=i.qty; if(i.opt) g[k].opt[i.opt]=(g[k].opt[i.opt]||0)+i.qty;
     }));
-    const order=pid=>products.findIndex(p=>p.id===pid);
-    $("#prepList").innerHTML = `<div class="row-label">${jpDate(d)}　予約 ${rs.length}件</div>` + Object.values(g).sort((a,b)=>order(a.pid)-order(b.pid)).map(x=>
-      `<div class="prep-row"><div><b>${esc(nameOf(x.pid))}</b>（${esc(x.size)}）${Object.keys(x.opt).length?`<small>${Object.entries(x.opt).map(([o,n])=>esc(o)+" "+n).join("・")}</small>`:""}</div><div class="n">${x.n}<small style="display:inline;font-size:13px;font-weight:400"> 個</small></div></div>`).join("");
+    const order=pid=>{ const n=adm.products.findIndex(p=>p.id===pid); return n<0?999:n; };
+    $("#prepList").innerHTML = `<div class="row-label">${jpDate(sel)}　予約 ${rs.length}件</div>` + Object.values(g).sort((a,b)=>order(a.i.pid)-order(b.i.pid)).map(x=>
+      `<div class="prep-row"><div><b>${esc(nameOf(x.i))}</b>（${esc(x.i.size)}）${Object.keys(x.opt).length?`<small>${Object.entries(x.opt).map(([o,n])=>esc(o)+" "+n).join("・")}</small>`:""}</div><div class="n">${x.n}<small style="display:inline;font-size:13px;font-weight:400"> 個</small></div></div>`).join("");
   }
   $("#prepDate").addEventListener("change",renderPrep);
-  $("#resList").addEventListener("click",e=>{ const b=e.target.closest("[data-st]"); if(!b) return; const r=db.reservations.find(x=>x.no===b.dataset.no); r.status=b.dataset.st; save(db); renderAdmin(); });
-  $("#prodAdmin").addEventListener("change",e=>{ const i=e.target.closest("[data-act]"); if(!i) return; db.inactive[i.dataset.act]=!i.checked; save(db); renderAdmin(); });
-  $("#holAdd").addEventListener("click",()=>{ const v=$("#holInput").value; if(!v) return; if(!db.holidays.includes(v)) db.holidays.push(v); $("#holInput").value=""; save(db); renderAdmin(); });
-  $("#holList").addEventListener("click",e=>{ const b=e.target.closest("[data-hol]"); if(!b) return; db.holidays=db.holidays.filter(h=>h!==b.dataset.hol); save(db); renderAdmin(); });
-  $("#resetBtn").addEventListener("click",()=>{ if(confirm("デモデータを初期状態に戻しますか？")){ db=seed(); save(db); renderAdmin(); }});
-  document.querySelector(".tabs").addEventListener("click",e=>{
-    const b=e.target.closest("[data-tab]"); if(!b) return;
-    document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", x===b));
-    document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("hidden", p.dataset.panel!==b.dataset.tab));
+
+  // ---- 商品 ----
+  function renderProdAdmin(){
+    const editing = ui.edit!==null;
+    $("#prodListView").classList.toggle("hidden",editing);
+    $("#prodEditView").classList.toggle("hidden",!editing);
+    if(editing) return renderEditor();
+    $("#prodEditView").innerHTML="";
+    $("#prodAdmin").innerHTML = adm.products.length ? adm.products.map((p,idx)=>`<div class="ap">
+      <div class="t" data-edit="${idx}" style="cursor:pointer"><b style="color:var(--main-deep);text-decoration:underline">${esc(p.name)}</b>
+        <small>${p.sizes.map(z=>esc(z.label)+" "+yen(z.price)).join(" / ")}</small>
+        <small>1日 ${p.limit}個まで・${p.days?esc(daysText(p.days))+"曜のみ":"毎日"}</small></div>
+      <div><label class="switch" aria-label="${esc(p.name)} の予約受付"><input type="checkbox" data-act="${idx}" ${p.active?"checked":""}><span></span></label><span class="sw-label">${p.active?"受付中":"停止"}</span></div>
+    </div>`).join("") : `<div class="empty">商品がありません</div>`;
+  }
+  $("#prodAdmin").addEventListener("click",e=>{ const t=e.target.closest("[data-edit]"); if(!t) return; ui.edit=clone(adm.products[Number(t.dataset.edit)]); ui.edit._idx=Number(t.dataset.edit); renderProdAdmin(); window.scrollTo(0,0); });
+  $("#prodAdmin").addEventListener("change",e=>{
+    const i=e.target.closest("[data-act]"); if(!i) return;
+    const ps=clone(adm.products); ps[Number(i.dataset.act)].active=i.checked;
+    persist("save",{products:ps}, i.checked?"予約受付を再開しました":"予約受付を止めました");
+  });
+  $("#prodNew").addEventListener("click",()=>{
+    ui.edit={ id:"p"+Date.now().toString(36), cat:"", name:"", desc:"", opt:null, sizes:[{label:"1個",price:0}], limit:5, days:null, active:true, _idx:-1 };
+    renderProdAdmin(); window.scrollTo(0,0);
+  });
+
+  function renderEditor(){
+    const p=ui.edit, isNew=p._idx<0;
+    const openDays=MON_FIRST.filter(d=>!adm.settings.closedDays.includes(d));
+    const sel=p.days||openDays;
+    $("#prodEditView").innerHTML=`
+      <h2 class="round">${isNew?"商品を追加":"商品を編集"}</h2>
+      <div class="card">
+        <label class="f" for="ed-name">商品名<span class="req">必須</span></label>
+        <input class="in" id="ed-name" value="${esc(p.name)}" maxlength="40" placeholder="例）天然酵母の角食パン">
+        <label class="f" for="ed-desc">ひとこと説明</label>
+        <textarea class="in" id="ed-desc" rows="2" maxlength="120" placeholder="例）もっちり、ほんのり甘い毎日の食パン">${esc(p.desc)}</textarea>
+        <label class="f" for="ed-cat">分類（小さく表示）</label>
+        <input class="in" id="ed-cat" value="${esc(p.cat)}" maxlength="20" placeholder="例）食パン">
+      </div>
+      <div class="card">
+        <div class="row-label">サイズと値段（税込）</div>
+        <div id="ed-sizes">${p.sizes.map((z,i)=>`<div class="size-row">
+          <input class="in lbl" data-sz="${i}" data-k="label" value="${esc(z.label)}" maxlength="10" placeholder="例）1斤" aria-label="サイズ">
+          <div class="yen-in pr"><input class="in" data-sz="${i}" data-k="price" type="number" inputmode="numeric" min="0" value="${z.price||""}" placeholder="480" aria-label="値段"></div>
+          ${p.sizes.length>1?`<button class="x" data-szdel="${i}" aria-label="このサイズを消す">✕</button>`:`<span style="flex:0 0 40px"></span>`}
+        </div>`).join("")}</div>
+        ${p.sizes.length<3?`<button class="btn btn-ghost btn-sm" id="ed-szadd">＋ サイズを追加</button>`:""}
+      </div>
+      <div class="card">
+        <div class="ap" style="padding-top:0"><div class="t"><b>スライスを選べるようにする</b><small>食パンなど</small></div>
+          <label class="switch" aria-label="スライス選択"><input type="checkbox" id="ed-slice" ${p.opt?"checked":""}><span></span></label></div>
+        ${p.opt?`<label class="f" for="ed-choices">選べる切り方（「、」で区切る）</label><input class="in" id="ed-choices" value="${esc(p.opt.choices.join("、"))}">`:""}
+      </div>
+      <div class="card">
+        <div class="row-label">1日に予約で受ける数（店頭に並べる分は別）</div>
+        <div class="stepper"><button data-lim="-1" aria-label="減らす">−</button><output id="ed-limit">${p.limit}</output><button data-lim="1" aria-label="増やす">＋</button><span style="color:var(--muted)">個まで</span></div>
+        <div class="row-label" style="margin-top:16px">焼く曜日（予約できる曜日）</div>
+        <div class="chips" id="ed-days">${openDays.map(d=>`<button data-day="${d}" aria-pressed="${sel.includes(d)}">${WD[d]}</button>`).join("")}</div>
+        <p class="help">全部えらぶと「毎日」になります。</p>
+      </div>
+      <div class="err" id="ed-err"></div>
+      <div class="form-actions"><button class="btn btn-ghost" id="ed-cancel">もどる</button><button class="btn btn-primary" id="ed-save">保存する</button></div>
+      ${isNew?"":`<button class="btn btn-danger btn-block" id="ed-del" style="margin-top:24px">この商品を削除</button><p class="help" style="text-align:center">一時的に止めるだけなら、削除せずに商品一覧のスイッチをオフに。</p>`}`;
+  }
+  function readEditor(){
+    const p=ui.edit;
+    p.name=$("#ed-name").value.trim(); p.desc=$("#ed-desc").value.trim(); p.cat=$("#ed-cat").value.trim();
+    document.querySelectorAll("#ed-sizes [data-sz]").forEach(el=>{ const z=p.sizes[Number(el.dataset.sz)]; z[el.dataset.k] = el.dataset.k==="price" ? Number(el.value||0) : el.value.trim(); });
+    if(p.opt && $("#ed-choices")) p.opt.choices=$("#ed-choices").value.split(/[、,，]/).map(s=>s.trim()).filter(Boolean);
+  }
+  $("#prodEditView").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const p=ui.edit;
+    if(b.id==="ed-cancel"){ ui.edit=null; return renderProdAdmin(); }
+    readEditor();
+    if(b.id==="ed-szadd"){ p.sizes.push({label:"",price:0}); return renderEditor(); }
+    if(b.dataset.szdel){ p.sizes.splice(Number(b.dataset.szdel),1); return renderEditor(); }
+    if(b.dataset.lim){ p.limit=Math.min(99,Math.max(1,p.limit+Number(b.dataset.lim))); $("#ed-limit").textContent=p.limit; return; }
+    if(b.dataset.day){
+      const openDays=MON_FIRST.filter(d=>!adm.settings.closedDays.includes(d));
+      let days=p.days?p.days.slice():openDays.slice(); const d=Number(b.dataset.day);
+      days = days.includes(d) ? days.filter(x=>x!==d) : days.concat(d);
+      if(!days.length) return toast("1つ以上えらんでください");
+      p.days = openDays.every(x=>days.includes(x)) ? null : days;
+      return renderEditor();
+    }
+    if(b.id==="ed-del"){
+      if(!confirm(`「${p.name}」を削除しますか？\n（入っている予約はそのまま残ります）`)) return;
+      const ps=clone(adm.products); ps.splice(p._idx,1); ui.edit=null;
+      return persist("save",{products:ps},"削除しました");
+    }
+    if(b.id==="ed-save"){
+      const err = !p.name ? "商品名を入れてください"
+        : p.sizes.some(z=>!z.label) ? "サイズの名前を入れてください（例：1斤、1個）"
+        : p.sizes.some(z=>!(z.price>0)) ? "値段を入れてください"
+        : new Set(p.sizes.map(z=>z.label)).size!==p.sizes.length ? "同じサイズ名が2つあります"
+        : (p.opt && !p.opt.choices.length) ? "切り方を1つ以上入れてください" : "";
+      if(err){ $("#ed-err").textContent=err; return; }
+      const { _idx, ...clean } = p;
+      const ps=clone(adm.products); if(_idx<0) ps.push(clean); else ps[_idx]=clean;
+      ui.edit=null;
+      return persist("save",{products:ps}, _idx<0?"商品を追加しました":"保存しました");
+    }
+  });
+  $("#prodEditView").addEventListener("change",e=>{
+    if(e.target.id==="ed-slice"){ readEditor(); ui.edit.opt = e.target.checked ? {label:"スライス",choices:SLICE_DEFAULT.slice()} : null; renderEditor(); }
+  });
+
+  // ---- お休み・設定 ----
+  const HOURS=[]; for(let h=6;h<=20;h++){ HOURS.push(h+":00"); HOURS.push(h+":30"); }
+  function renderShop(){
+    const s=adm.settings, t=todayYmd();
+    const hs=adm.holidays.filter(h=>h>=t).sort();
+    $("#holList").innerHTML = hs.length ? hs.map(h=>`<li><span>${jpDate(h)}</span><button class="btn btn-ghost btn-sm" data-hol="${h}">取り消す</button></li>`).join("") : `<li><span style="color:var(--muted)">登録はありません</span></li>`;
+    $("#closedDays").innerHTML = MON_FIRST.map(d=>`<button data-cd="${d}" aria-pressed="${s.closedDays.includes(d)}">${WD[d]}</button>`).join("");
+    $("#cutoff").innerHTML = Array.from({length:17},(_,i)=>i+6).map(h=>`<option value="${h}" ${h===s.cutoff?"selected":""}>${h}時</option>`).join("");
+    $("#slotList").innerHTML = s.slots.map((x,i)=>`<li><span>${esc(x)}</span>${s.slots.length>1?`<button class="btn btn-ghost btn-sm" data-sdel="${i}">消す</button>`:""}</li>`).join("");
+    if(!$("#slotFrom").options.length){
+      $("#slotFrom").innerHTML=HOURS.map(h=>`<option ${h==="7:00"?"selected":""}>${h}</option>`).join("");
+      $("#slotTo").innerHTML=HOURS.map(h=>`<option ${h==="9:00"?"selected":""}>${h}</option>`).join("");
+    }
+  }
+  const settingsWith = patch => ({ ...clone(adm.settings), ...patch });
+  $("#holAdd").addEventListener("click",()=>{
+    const v=$("#holInput").value; if(!v) return toast("日付をえらんでください");
+    if(v<todayYmd()) return toast("過ぎた日は登録できません");
+    if(adm.holidays.includes(v)) return toast("もう登録されています");
+    const n=adm.reservations.filter(r=>r.date===v&&r.status!=="cancel").length;
+    if(n && !confirm(`${jpDate(v)}にはすでに予約が${n}件あります。\nお休みにしても予約は消えません（お客さまにはお電話で連絡を）。登録しますか？`)) return;
+    $("#holInput").value="";
+    persist("save",{holidays:adm.holidays.concat(v)},`${jpDate(v)}をお休みにしました`);
+  });
+  $("#holList").addEventListener("click",e=>{ const b=e.target.closest("[data-hol]"); if(!b) return; persist("save",{holidays:adm.holidays.filter(h=>h!==b.dataset.hol)},"取り消しました"); });
+  $("#closedDays").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cd]"); if(!b) return; const d=Number(b.dataset.cd), cd=adm.settings.closedDays;
+    const next = cd.includes(d) ? cd.filter(x=>x!==d) : cd.concat(d);
+    if(next.length>=7) return toast("全部お休みにはできません");
+    persist("save",{settings:settingsWith({closedDays:next})}, `${WD[d]}曜日を${cd.includes(d)?"営業日":"定休日"}にしました`);
+  });
+  $("#cutoff").addEventListener("change",e=>persist("save",{settings:settingsWith({cutoff:Number(e.target.value)})},`しめきりを前日${e.target.value}時にしました`));
+  $("#slotList").addEventListener("click",e=>{ const b=e.target.closest("[data-sdel]"); if(!b) return; const sl=adm.settings.slots.filter((_,i)=>i!==Number(b.dataset.sdel)); persist("save",{settings:settingsWith({slots:sl})},"時間帯を消しました"); });
+  $("#slotAdd").addEventListener("click",()=>{
+    const f=$("#slotFrom").value, t=$("#slotTo").value, toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m;};
+    if(toMin(t)<=toMin(f)) return toast("終わりの時間を、始まりより後にしてください");
+    const v=`${f}〜${t}`; if(adm.settings.slots.includes(v)) return toast("もうあります");
+    const sl=adm.settings.slots.concat(v).sort((a,b)=>toMin(a.split("〜")[0])-toMin(b.split("〜")[0]));
+    persist("save",{settings:settingsWith({slots:sl})},"時間帯を追加しました");
   });
 
   // ======================================================================
-  //  本番：Apps Script から商品・休業日・予約数を読み込む
+  //  起動
   // ======================================================================
-  async function loadApi(){
-    const j=await (await fetch(API_URL+"?action=init")).json();
-    products=j.products; db.holidays=j.holidays; apiCounts=j.counts;
-    products.forEach(p=>{ if(!state.sel[p.id]) state.sel[p.id]={ opt:p.opt?p.opt.choices[0]:"", size:0, qty:1 }; });
-  }
-
-  function route(){
-    const isAdmin = DEMO && location.hash==="#admin";
+  async function route(){
+    const isAdmin = location.hash==="#admin";
     $("#customer").classList.toggle("hidden",isAdmin);
     $("#admin").classList.toggle("hidden",!isAdmin);
-    if(isAdmin){ db=load()||db; renderAdmin(); } else { if(DEMO) db=load()||db; go(state.step==="done"?1:state.step); }
     window.scrollTo(0,0);
+    if(isAdmin) return openAdmin();
+    try{ await loadPublic(); }
+    catch(e){ $("#dates").innerHTML=`<div class="empty" style="grid-column:1/-1">読み込めませんでした。時間をおいて開き直すか、お電話（0940-35-5575）でご予約ください。</div>`; return; }
+    go(state.step==="done"?1:state.step);
   }
   window.addEventListener("hashchange",route);
-
-  if(DEMO){ route(); }
-  else {
-    $("#demoBar").classList.add("hidden"); $("#adminLink").classList.add("hidden");
-    $("#dates").innerHTML=`<div class="empty" style="grid-column:1/-1">読み込み中…</div>`;
-    loadApi().then(()=>{ initSel(); route(); })
-      .catch(()=>{ $("#dates").innerHTML=`<div class="empty" style="grid-column:1/-1">読み込めませんでした。時間をおいて開き直すか、お電話（0940-35-5575）でご予約ください。</div>`; });
-  }
+  if(!DEMO){ $("#demoBar").classList.add("hidden"); $("#adminLink").classList.add("hidden"); }
+  route();
 })();
 </script>
 </body>
