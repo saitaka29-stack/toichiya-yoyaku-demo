@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>パンのお取り置き予約｜トヰチ屋（試作品）</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --paper:#ffffff; --ink:#2f261f; --muted:#7b6f63; --line:#ebe2d4;
+  --main:#9a5b26; --main-soft:#f5e9da; --main-deep:#74421a; --wheat:#d9a85b;
+  --ok:#3f7d58; --ok-soft:#e3f0e7; --warn:#a8741a; --warn-soft:#f7ecd6; --ng:#a33a3a; --ng-soft:#f6e2e0;
+  --radius:14px; --shadow:0 1px 2px rgba(70,40,10,.06),0 4px 16px rgba(70,40,10,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+.round{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+.demo-bar{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:6px 12px}
+.demo-bar b{color:#f3c98b}
+
+/* ヘッダー */
+.hero{position:relative;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .dots{position:absolute;inset:0;pointer-events:none}
+.hero-inner{position:relative;display:flex;gap:16px;align-items:center;padding:24px 16px 20px;max-width:560px;margin:0 auto}
+.emblem{flex:0 0 auto;width:80px;height:80px;border-radius:50%;background:var(--main-soft);border:3px solid #fff;outline:2px solid var(--wheat);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--main-deep)}
+.emblem svg{width:34px;height:22px}
+.emblem span{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.2}
+.hero h1{margin:0;font-size:20px;line-height:1.4}
+.hero p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+.notice{margin:16px 0 4px;background:var(--main-soft);border:2px solid var(--main);border-radius:var(--radius);padding:12px 16px}
+.notice-title{font-weight:700;color:var(--main-deep);font-size:15px;margin-bottom:4px}
+.notice ul{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.8}
+.notice b{color:var(--main-deep)}
+
+.steps{display:flex;gap:6px;margin:18px 0 8px;list-style:none;padding:0}
+.steps li{flex:1;text-align:center;font-size:11.5px;color:var(--muted)}
+.steps li::before{content:"";display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.steps li.on{color:var(--main-deep);font-weight:700}
+.steps li.on::before,.steps li.past::before{background:var(--main)}
+
+h2{font-size:19px;margin:18px 0 4px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.row-label{font-size:12px;color:var(--muted);margin:4px 0 6px}
+
+/* 日付・時間 */
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.date{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;text-align:center;cursor:pointer;min-height:66px;line-height:1.3}
+.date .d{font-size:18px;font-weight:700;display:block}
+.date .w{font-size:12px;color:var(--muted)}
+.date.sat .w{color:#3a63a8}.date.sun .w{color:#b2423f}
+.date[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.date[aria-pressed="true"] .w{color:#fff}
+.date:disabled{background:var(--bg);color:#c9bdb0;cursor:not-allowed}
+.date:disabled .w{color:#c9bdb0}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 4px;cursor:pointer;min-height:48px}
+.slot[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.info-note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px}
+
+/* 商品 */
+.day-chip{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:10px}
+.prod-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.prod h3{margin:0;font-size:17px}
+.cat{font-size:12px;color:var(--main-deep);letter-spacing:.04em}
+.prod p{margin:6px 0 8px;font-size:14px;color:#4d4239}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tags .left{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:700}
+.tags .left.few{background:var(--warn-soft);color:var(--warn)}
+.price{font-weight:700;font-size:18px;white-space:nowrap;text-align:right}
+.price small{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.seg button{flex:1;border:0;background:#fff;padding:9px 4px;font-size:14px;cursor:pointer;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--main);color:#fff;font-weight:700}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty output{min-width:28px;text-align:center;font-weight:700;font-size:17px}
+.add-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+.off{opacity:.55}
+.off-badge{display:inline-block;background:var(--ink);color:#fff;font-size:12px;border-radius:6px;padding:2px 8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-primary{background:var(--main);color:#fff}
+.btn-primary:disabled{background:#dccdbd;cursor:not-allowed}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:13px;border-radius:9px}
+
+.cartbar{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px}
+.cartbar .wrap{display:flex;gap:12px;align-items:center}
+.cartbar .sum{flex:1;font-size:13px;color:var(--muted);line-height:1.4}
+.cartbar .sum b{display:block;color:var(--ink);font-size:18px}
+.nav-row{display:flex;gap:10px;flex:2}
+.nav-row .btn{white-space:nowrap;padding:12px 14px}
+.nav-row .btn-primary{flex:1}
+
+label.f{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+label.f .req{color:var(--ng);font-size:12px;margin-left:4px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;font-size:16px}
+.in:focus{outline:2px solid var(--main-soft);border-color:var(--main)}
+.err{color:var(--ng);font-size:12.5px;min-height:1em;margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.lines small{color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:700;padding-top:10px;font-size:16px}
+
+.done{text-align:center;padding:28px 16px}
+.done .num{font-size:26px;font-weight:700;letter-spacing:.08em;color:var(--main-deep)}
+.done .mark{width:64px;height:64px;border-radius:50%;background:var(--main-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:var(--main);font-size:30px}
+
+footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px 40px;line-height:1.8}
+footer a{color:var(--muted)}
+
+/* オーナー画面 */
+.admin-top{background:var(--ink);color:#fff}
+.admin-top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.admin-top h1{font-size:16px;margin:0}
+.admin-top a{color:#fff;font-size:13px}
+.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:1 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 10px;cursor:pointer;font-size:13px;min-height:40px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.day-head{font-weight:700;margin:18px 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.day-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.res-head .who{font-weight:700}
+.res-head .when{font-size:13px;color:var(--muted)}
+.status{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.st-new{background:var(--main-soft);color:var(--main-deep)}
+.st-ready{background:var(--warn-soft);color:var(--warn)}
+.st-done{background:var(--ok-soft);color:var(--ok)}
+.st-cancel{background:#eee;color:#777}
+.res-items{font-size:13.5px;margin:8px 0;padding-left:1.1em}
+.res-actions{display:flex;gap:6px;flex-wrap:wrap}
+.cancelled{opacity:.55}
+.select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;margin-bottom:12px}
+.prep-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prep-row:last-child{border-bottom:0}
+.prep-row .n{font-size:22px;font-weight:700;color:var(--main-deep);white-space:nowrap}
+.prep-row small{color:var(--muted);display:block}
+.switch{position:relative;width:52px;height:30px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;background:#d8cdc2;border-radius:99px;transition:.2s}
+.switch span::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span::after{left:25px}
+.prod-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prod-row:last-child{border-bottom:0}
+.hol-add{display:flex;gap:8px}
+.hol-add .in{flex:1}
+.mail{background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13.5px;overflow:hidden}
+.mail .mh{background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.6}
+.mail .mh span{color:var(--muted);display:inline-block;width:52px}
+.mail pre{margin:0;padding:14px;white-space:pre-wrap;font-family:inherit;line-height:1.8}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar"><b>試作品（デモ）</b>です。実際の予約・メール送信は行われません。商品・価格はすべて仮のものです。</div>
+
+<!-- ================= お客さま画面 ================= -->
+<div id="customer">
+  <header class="hero">
+    <svg class="dots" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 150">
+      <defs>
+        <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse">
+          <ellipse cx="6" cy="6" rx="2.2" ry="3.6" transform="rotate(-30 6 6)" fill="#d9a85b" fill-opacity=".22"/>
+          <ellipse cx="17" cy="17" rx="2.2" ry="3.6" transform="rotate(30 17 17)" fill="#d9a85b" fill-opacity=".22"/>
+        </pattern>
+        <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="400" height="150" fill="url(#grain)"/>
+      <rect width="400" height="150" fill="url(#fade)"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 34 22"><path d="M4 20V11C4 5 9 2 17 2s13 3 13 9v9z" fill="#fff" stroke="#9a5b26" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v6M17 7v7M22 8v6" stroke="#d9a85b" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>トヰチ屋</span>
+      </div>
+      <div>
+        <h1 class="round">天然酵母ベーカリー<br>トヰチ屋</h1>
+        <p>パンのお取り置き予約</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="notice" aria-label="ご予約の前に">
+      <div class="notice-title">ご予約の前にご確認ください</div>
+      <ul>
+        <li>受け取りは<b>店頭のみ</b>です（配送はしていません）。</li>
+        <li>お支払いは<b>受け取り時</b>にお願いします。</li>
+        <li id="leadNotice"></li>
+      </ul>
+    </aside>
+    <ol class="steps" id="steps">
+      <li data-s="1">受け取り日時</li><li data-s="2">パンをえらぶ</li><li data-s="3">お客さま情報</li><li data-s="4">確認</li>
+    </ol>
+
+    <!-- STEP1 日時 -->
+    <section id="step1">
+      <h2 class="round">いつ受け取りますか？</h2>
+      <p class="lead" id="leadText"></p>
+      <div class="card">
+        <div class="row-label">日付（グレーは定休日・臨時休業日）</div>
+        <div class="dates" id="dates"></div>
+      </div>
+      <div class="card">
+        <div class="row-label">時間帯</div>
+        <div class="slots" id="slots"></div>
+        <div class="info-note">📍 受け取り：店頭（宗像市赤間駅前一丁目5-5 シンワビル1F）<br>ご予約のパンは、選んだ時間帯が終わるまでお取り置きします。</div>
+      </div>
+    </section>
+
+    <!-- STEP2 パン -->
+    <section id="step2" class="hidden">
+      <h2 class="round">パンをえらぶ</h2>
+      <p class="lead">天然酵母でじっくり発酵させて焼いています。数に限りがあるため、ご予約できる数は日ごとに決まっています。</p>
+      <div id="dayChip"></div>
+      <div id="productList"></div>
+    </section>
+
+    <!-- STEP3 情報 -->
+    <section id="step3" class="hidden">
+      <h2 class="round">お客さま情報</h2>
+      <p class="lead">確認メールをお送りします。急なご連絡はお電話でさせていただきます。</p>
+      <div class="card">
+        <label class="f" for="name">お名前<span class="req">必須</span></label>
+        <input class="in" id="name" autocomplete="name" placeholder="例）赤間 花子">
+        <div class="err" id="e-name"></div>
+        <label class="f" for="tel">電話番号<span class="req">必須</span></label>
+        <input class="in" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678">
+        <div class="err" id="e-tel"></div>
+        <label class="f" for="email">メールアドレス<span class="req">必須</span></label>
+        <input class="in" id="email" type="email" inputmode="email" autocomplete="email" placeholder="例）hanako@example.com">
+        <div class="err" id="e-email"></div>
+        <label class="f" for="memo">ご要望（任意）</label>
+        <textarea class="in" id="memo" rows="3" placeholder="例）手提げ袋をお願いします／受け取りが少し遅れるかもしれません"></textarea>
+        <div class="hp" aria-hidden="true"><label>website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+    </section>
+
+    <!-- STEP4 確認 -->
+    <section id="step4" class="hidden">
+      <h2 class="round">ご予約内容の確認</h2>
+      <p class="lead">内容をご確認のうえ、「予約を確定する」を押してください。</p>
+      <div class="card"><ul class="lines" id="cLines"></ul><div class="total"><span>合計（受け取り時にお支払い）</span><span id="cTotal"></span></div></div>
+      <div class="card"><dl class="kv" id="cInfo"></dl></div>
+      <div class="err" id="e-submit" style="text-align:center"></div>
+    </section>
+
+    <!-- 完了 -->
+    <section id="stepDone" class="hidden">
+      <div class="card done">
+        <div class="mark">✓</div>
+        <h2 class="round" style="margin-top:0">ご予約ありがとうございます</h2>
+        <p style="margin:0">予約番号</p>
+        <div class="num" id="doneNum"></div>
+        <p class="lead" style="margin-top:12px" id="doneText"></p>
+        <button class="btn btn-ghost btn-block" id="againBtn">トップへ戻る</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="cartbar" id="cartbar">
+    <div class="wrap">
+      <div class="sum" id="cartSum"></div>
+      <div class="nav-row" id="navRow"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>天然酵母ベーカリー トヰチ屋</div>
+    <div>宗像市赤間駅前一丁目5-5 シンワビル1F ／ TEL 0940-35-5575</div>
+    <div>ご予約の変更・キャンセルはお電話でご連絡ください。<br>ご入力いただいた情報は、ご予約の連絡以外には使いません。</div>
+    <div style="margin-top:8px" id="adminLink"><a href="#admin">オーナー画面（デモ）を見る →</a></div>
+  </footer>
+</div>
+
+<!-- ================= オーナー画面（デモ） ================= -->
+<div id="admin" class="hidden">
+  <div class="admin-top"><div class="wrap"><h1>オーナー画面（デモ）</h1><a href="#">お客さま画面へ</a></div></div>
+  <main class="wrap">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="list" aria-selected="true">予約一覧</button>
+      <button role="tab" data-tab="prep" aria-selected="false">仕込み数</button>
+      <button role="tab" data-tab="prod" aria-selected="false">商品・休業日</button>
+      <button role="tab" data-tab="mail" aria-selected="false">通知メール</button>
+    </div>
+
+    <section data-panel="list">
+      <div class="stats" id="stats"></div>
+      <div id="resList"></div>
+      <button class="btn btn-ghost btn-block btn-sm" id="resetBtn" style="margin-top:12px">デモデータを初期状態に戻す</button>
+    </section>
+
+    <section data-panel="prep" class="hidden">
+      <p class="lead">選んだ日に、予約分として何を何個用意すればよいかの合計です（キャンセルは除く）。<br>本番では前日の夕方に、この内容をメールでお届けできます。</p>
+      <select class="select" id="prepDate" aria-label="日付"></select>
+      <div class="card" id="prepList"></div>
+    </section>
+
+    <section data-panel="prod" class="hidden">
+      <p class="lead">オフにすると、お客さま画面で「予約受付停止中」になります。本番ではスプレッドシートのチェック欄で切り替えます。</p>
+      <div class="card" id="prodAdmin"></div>
+      <h2 class="round" style="font-size:16px">臨時休業日</h2>
+      <p class="lead">登録した日は予約できなくなります（定休日：火・金）。</p>
+      <div class="card">
+        <div class="hol-add"><input class="in" type="date" id="holInput" aria-label="臨時休業日"><button class="btn btn-primary" id="holAdd">追加</button></div>
+        <ul class="lines" id="holList" style="margin-top:8px"></ul>
+      </div>
+    </section>
+
+    <section data-panel="mail" class="hidden">
+      <p class="lead">予約が入ると、オーナーさまにこのようなメールが届きます（最新の予約を表示）。</p>
+      <div id="mailPreview"></div>
+    </section>
+  </main>
+  <footer>※試作品のため、データはこの端末のブラウザ内にのみ保存されます。</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ======================================================================
+  //  設定（すべて仮。オーナーさまに確認して決める）
+  // ======================================================================
+  // 本番化したら Google Apps Script の URL を入れる。空のあいだはデモモード。
+  const API_URL = "";
+
+  const SHOP_NAME   = "天然酵母ベーカリー トヰチ屋";
+  const SLOTS       = ["7:00〜9:00","9:00〜11:00","11:00〜13:00","13:00〜16:00"];
+  const OPEN_DAYS   = [0,1,3,4,6];  // 日月水木土（定休：火・金）
+  const CUTOFF_HOUR = 12;           // 受け取り日の前日 12時までに予約
+  const RANGE_DAYS  = 14;           // 何日先まで予約できるか
+  const MAX_QTY     = 9;            // 1商品あたりの最大個数
+
+  // 仮の商品データ（本番ではスプレッドシート「商品」シートから読み込み）
+  //  limit: 1日に予約で受ける上限 / days: 焼く曜日（null＝毎営業日）
+  const DEMO_PRODUCTS = [
+    { id:"kaku", cat:"食パン", name:"天然酵母の角食パン", desc:"自家製酵母でじっくり発酵。もっちり、ほんのり甘い毎日の食パン。",
+      tags:["人気"], opt:{label:"スライス",choices:["切らない","6枚切り","8枚切り"]}, sizes:[{label:"1斤",price:480},{label:"2斤",price:940}], limit:8, days:null, active:true },
+    { id:"raisin", cat:"食パン", name:"レーズン食パン", desc:"ラム酒に漬けたレーズンをたっぷり。トーストすると香りが立ちます。",
+      tags:[], opt:{label:"スライス",choices:["切らない","6枚切り","8枚切り"]}, sizes:[{label:"1斤",price:620}], limit:4, days:[3,6], active:true },
+    { id:"campagne", cat:"ハード系", name:"カンパーニュ", desc:"全粒粉とライ麦入り。噛むほどに味わい深い、食事に合うパン。",
+      tags:["日持ちする"], opt:{label:"スライス",choices:["切らない","スライスする"]}, sizes:[{label:"ホール",price:880},{label:"ハーフ",price:460}], limit:4, days:[0,4,6], active:true },
+    { id:"croissant", cat:"ヴィエノワズリー", name:"クロワッサン", desc:"発酵バターを折り込んだ、さっくり軽い食感。",
+      tags:[], opt:null, sizes:[{label:"1個",price:260}], limit:20, days:null, active:true },
+    { id:"applepie", cat:"季節限定", name:"りんごのパイ", desc:"りんごを甘さ控えめに煮て、パイで包みました。",
+      tags:["季節限定"], opt:null, sizes:[{label:"1個",price:380}], limit:10, days:null, active:true }
+  ];
+
+  // ======================================================================
+  //  util
+  // ======================================================================
+  const $ = s => document.querySelector(s);
+  const yen = n => "¥" + n.toLocaleString("ja-JP");
+  const WD = ["日","月","火","水","木","金","土"];
+  function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function parseYmd(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+  function jpDate(s){ const x=parseYmd(s); return `${x.getMonth()+1}月${x.getDate()}日（${WD[x.getDay()]}）`; }
+  function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  const daysText = days => days ? days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>WD[d]).join("・") : "";
+  const itemText = i => `${i.size}${i.opt?"・"+i.opt:""}`;
+
+  // 受け取りできる最初の日（前日 CUTOFF_HOUR 時まで）
+  function firstDay(now){ return addDays(new Date(now.getFullYear(),now.getMonth(),now.getDate()), now.getHours()<CUTOFF_HOUR ? 1 : 2); }
+
+  // ======================================================================
+  //  データ（デモ：端末内保存 / 本番：Apps Script）
+  // ======================================================================
+  const DEMO = !API_URL;
+  const KEY = "toichiya-demo-v1";
+  const mem = {};
+  function load(){ try{ const v=localStorage.getItem(KEY); if(v) return JSON.parse(v);}catch(e){} return mem.data||null; }
+  function save(d){ mem.data=d; try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+  function nextOpen(from,skip){ let d=from, n=0; for(let i=0;i<30;i++){ if(OPEN_DAYS.includes(d.getDay())){ if(n++===skip) return d; } d=addDays(d,1);} return from; }
+  function seed(){
+    const f=firstDay(new Date()), d1=nextOpen(f,0), d2=nextOpen(f,1), hol=nextOpen(f,5);
+    return {
+      inactive:{}, holidays:[ymd(hol)],
+      reservations:[
+        { no:"T-0001", createdAt:addDays(new Date(),-1).toISOString(), date:ymd(d1), slot:SLOTS[0], name:"赤間 さくら", tel:"090-0000-0001", email:"sakura@example.com", memo:"",
+          items:[{pid:"kaku",size:"1斤",opt:"6枚切り",qty:1,price:480},{pid:"croissant",size:"1個",opt:"",qty:3,price:260}], status:"ready" },
+        { no:"T-0002", createdAt:new Date().toISOString(), date:ymd(d1), slot:SLOTS[2], name:"宗像 健", tel:"090-0000-0002", email:"ken@example.com", memo:"手提げ袋をお願いします",
+          items:[{pid:"kaku",size:"2斤",opt:"切らない",qty:1,price:940},{pid:"applepie",size:"1個",opt:"",qty:2,price:380}], status:"new" },
+        { no:"T-0003", createdAt:new Date().toISOString(), date:ymd(d2), slot:SLOTS[1], name:"東郷 みどり", tel:"090-0000-0003", email:"midori@example.com", memo:"",
+          items:[{pid:"kaku",size:"1斤",opt:"8枚切り",qty:2,price:480}], status:"new" }
+      ]
+    };
+  }
+  let db = DEMO ? (load()||seed()) : { inactive:{}, holidays:[], reservations:[] };
+  if(DEMO) save(db);
+  let products = DEMO ? DEMO_PRODUCTS : [];
+  let apiCounts = {};   // 本番：{ "2026-12-01": { kaku: 3, ... } }
+
+  const pById = id => products.find(p=>p.id===id);
+  const isActive = p => DEMO ? !db.inactive[p.id] : p.active;
+  const holidays = () => db.holidays;
+  function reservedQty(date,pid){
+    if(!DEMO) return (apiCounts[date]&&apiCounts[date][pid])||0;
+    return db.reservations.filter(r=>r.date===date && r.status!=="cancel")
+      .reduce((a,r)=>a+r.items.filter(i=>i.pid===pid).reduce((b,i)=>b+i.qty,0),0);
+  }
+  const bakesOn = (p,date) => !p.days || p.days.includes(parseYmd(date).getDay());
+
+  // ======================================================================
+  //  お客さま画面
+  // ======================================================================
+  const state = { step:1, sel:{}, cart:[], date:null, slot:null };
+  function initSel(){ products.forEach(p=> state.sel[p.id] = { opt: p.opt ? p.opt.choices[0] : "", size:0, qty:1 }); }
+  initSel();
+
+  const inCart = pid => state.cart.filter(c=>c.pid===pid).reduce((a,c)=>a+c.qty,0);
+  const remain = pid => Math.max(0, pById(pid).limit - reservedQty(state.date,pid) - inCart(pid));
+
+  $("#leadText").textContent = `受け取り日の前日${CUTOFF_HOUR}時までにご予約ください。${RANGE_DAYS}日先までお選びいただけます。`;
+  $("#leadNotice").innerHTML = `ご予約は<b>受け取り日の前日${CUTOFF_HOUR}時まで</b>。`;
+
+  function renderDates(){
+    const f=firstDay(new Date()); let html="";
+    for(let i=0;i<RANGE_DAYS;i++){
+      const d=addDays(f,i), key=ymd(d), dow=d.getDay();
+      const hol=holidays().includes(key), open=OPEN_DAYS.includes(dow)&&!hol;
+      html+=`<button type="button" class="date ${dow===6?"sat":""} ${dow===0?"sun":""}" data-date="${key}" ${open?"":"disabled"} aria-pressed="${state.date===key}">
+        <span class="w">${d.getMonth()+1}/${WD[dow]}</span><span class="d">${d.getDate()}</span><span class="w">${hol?"臨休":(open?"":"定休")}</span></button>`;
+    }
+    $("#dates").innerHTML=html;
+    $("#slots").innerHTML=SLOTS.map(s=>`<button type="button" class="slot" data-slot="${s}" aria-pressed="${state.slot===s}">${s}</button>`).join("");
+  }
+  $("#dates").addEventListener("click",e=>{
+    const b=e.target.closest("[data-date]"); if(!b||b.disabled) return;
+    if(state.cart.length && state.date!==b.dataset.date){ state.cart=[]; toast("日付を変えたので、えらんだパンをリセットしました"); }
+    state.date=b.dataset.date; renderDates(); renderBar();
+  });
+  $("#slots").addEventListener("click",e=>{const b=e.target.closest("[data-slot]"); if(!b) return; state.slot=b.dataset.slot; renderDates(); renderBar();});
+
+  function renderProducts(){
+    if(!state.date) return;
+    $("#dayChip").innerHTML = `<span class="day-chip">${jpDate(state.date)} ${esc(state.slot||"")} 受け取り</span>`;
+    $("#productList").innerHTML = products.map(p=>{
+      const s=state.sel[p.id], sz=p.sizes[s.size];
+      let block="";
+      if(!isActive(p)) block="ただいま予約受付停止中";
+      else if(!bakesOn(p,state.date)) block=`この日は焼きません（${daysText(p.days)}曜日に焼いています）`;
+      const left = block ? 0 : remain(p.id);
+      if(!block && left===0) block = "この日のご予約分は満了しました";
+      const qty=Math.min(s.qty, Math.max(1,left));
+      const tagHtml = p.tags.map(t=>`<span>${esc(t)}</span>`).join("")
+        + (p.days?`<span>${esc(daysText(p.days))}曜日のみ</span>`:"")
+        + (!block?`<span class="left ${left<=2?"few":""}">予約あと${left}個</span>`:"");
+      return `<article class="card prod ${block?"off":""}">
+        <div class="prod-head"><div><div class="cat">${esc(p.cat)}</div><h3 class="round">${esc(p.name)}</h3></div>
+        <div class="price">${yen(sz.price)}<small>税込・仮価格</small></div></div>
+        <p>${esc(p.desc)}</p>
+        <div class="tags">${tagHtml}</div>
+        ${block ? `<span class="off-badge">${esc(block)}</span>` : `
+        ${p.sizes.length>1?`<div class="row-label">サイズ</div><div class="seg" data-pid="${p.id}" data-k="size">
+          ${p.sizes.map((z,i)=>`<button type="button" data-v="${i}" aria-pressed="${s.size===i}">${esc(z.label)}　${yen(z.price)}</button>`).join("")}</div>`:""}
+        ${p.opt?`<div class="row-label">${esc(p.opt.label)}</div><div class="seg" data-pid="${p.id}" data-k="opt">
+          ${p.opt.choices.map(c=>`<button type="button" data-v="${esc(c)}" aria-pressed="${s.opt===c}">${esc(c)}</button>`).join("")}</div>`:""}
+        <div class="add-row">
+          <div class="qty"><button type="button" data-q="-1" data-pid="${p.id}" aria-label="減らす" ${qty<=1?"disabled":""}>−</button><output>${qty}</output><button type="button" data-q="1" data-pid="${p.id}" aria-label="増やす" ${qty>=Math.min(MAX_QTY,left)?"disabled":""}>＋</button></div>
+          <button class="btn btn-primary" data-add="${p.id}">予約に入れる</button>
+        </div>`}
+      </article>`;
+    }).join("") + renderCartList();
+  }
+  function renderCartList(){
+    if(!state.cart.length) return "";
+    return `<div class="card"><div class="row-label">ご予約のパン</div><ul class="lines">${state.cart.map((c,i)=>{
+      const p=pById(c.pid);
+      return `<li><span>${esc(p.name)}<br><small>${esc(itemText(c))} × ${c.qty}</small></span>
+      <span style="text-align:right">${yen(c.price*c.qty)}<br><button class="btn btn-ghost btn-sm" data-del="${i}">取り消す</button></span></li>`;}).join("")}</ul></div>`;
+  }
+  $("#productList").addEventListener("click", e=>{
+    const b=e.target.closest("button"); if(!b||b.disabled) return;
+    const seg=b.closest(".seg");
+    if(seg){ const s=state.sel[seg.dataset.pid]; s[seg.dataset.k] = seg.dataset.k==="size" ? Number(b.dataset.v) : b.dataset.v; return renderProducts(); }
+    if(b.dataset.q){ const s=state.sel[b.dataset.pid]; const max=Math.min(MAX_QTY,remain(b.dataset.pid)); s.qty=Math.min(max,Math.max(1,s.qty+Number(b.dataset.q))); return renderProducts(); }
+    if(b.dataset.add){
+      const p=pById(b.dataset.add), s=state.sel[p.id], z=p.sizes[s.size];
+      const qty=Math.min(s.qty, remain(p.id)); if(qty<1) return;
+      const ex=state.cart.find(c=>c.pid===p.id && c.opt===s.opt && c.size===z.label);
+      if(ex) ex.qty+=qty; else state.cart.push({pid:p.id,size:z.label,opt:s.opt,qty,price:z.price});
+      s.qty=1; renderProducts(); renderBar(); toast("ご予約に入れました");
+      return;
+    }
+    if(b.dataset.del){ state.cart.splice(Number(b.dataset.del),1); renderProducts(); renderBar(); }
+  });
+
+  function info(){ return { name:$("#name").value.trim(), tel:$("#tel").value.trim(), email:$("#email").value.trim(), memo:$("#memo").value.trim() }; }
+  function validInfo(show){
+    const f=info();
+    const e = {
+      name: f.name ? "" : "お名前を入力してください",
+      tel: !f.tel ? "電話番号を入力してください" : (/^[0-9０-９\-－ ()（）+]{10,15}$/.test(f.tel) ? "" : "電話番号の形式が正しくありません"),
+      email: !f.email ? "メールアドレスを入力してください" : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email) ? "" : "メールアドレスの形式が正しくありません")
+    };
+    if(show) Object.keys(e).forEach(k=>$("#e-"+k).textContent=e[k]);
+    return !e.name && !e.tel && !e.email;
+  }
+  ["name","tel","email"].forEach(id=>$("#"+id).addEventListener("input",()=>{ $("#e-"+id).textContent=""; renderBar(); }));
+
+  const total = () => state.cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const count = () => state.cart.reduce((a,c)=>a+c.qty,0);
+
+  function renderConfirm(){
+    $("#e-submit").textContent="";
+    $("#cLines").innerHTML = state.cart.map(c=>`<li><span>${esc(pById(c.pid).name)}<br><small>${esc(itemText(c))} × ${c.qty}</small></span><span>${yen(c.price*c.qty)}</span></li>`).join("");
+    $("#cTotal").textContent=yen(total());
+    const f=info();
+    $("#cInfo").innerHTML = `<dt>受け取り</dt><dd>${jpDate(state.date)}<br>${esc(state.slot)}</dd><dt>お名前</dt><dd>${esc(f.name)}</dd><dt>電話</dt><dd>${esc(f.tel)}</dd><dt>メール</dt><dd style="word-break:break-all">${esc(f.email)}</dd>`+
+      (f.memo?`<dt>ご要望</dt><dd>${esc(f.memo)}</dd>`:"")+`<dt>お支払い</dt><dd>受け取り時に店頭で</dd>`;
+  }
+
+  function canNext(){
+    if(state.step===1) return !!(state.date&&state.slot);
+    if(state.step===2) return state.cart.length>0;
+    if(state.step===3) return validInfo(false);
+    return !state.sending;
+  }
+  function renderBar(){
+    const bar=$("#cartbar");
+    if(state.step==="done"){ bar.classList.add("hidden"); return; }
+    bar.classList.remove("hidden");
+    $("#cartSum").innerHTML = state.step===1
+      ? (state.date ? `受け取り<b style="font-size:15px">${jpDate(state.date)}</b>` : `受け取り日<b style="font-size:15px">未選択</b>`)
+      : (state.cart.length ? `${count()}点<b>${yen(total())}</b>` : `まだ選ばれていません<b>${yen(0)}</b>`);
+    const back = state.step>1 ? `<button class="btn btn-ghost" data-nav="-1">戻る</button>` : "";
+    const label = state.step===4 ? (state.sending?"送信中…":"予約を確定する") : "次へ";
+    $("#navRow").innerHTML = back + `<button class="btn btn-primary" data-nav="1" ${canNext()?"":"disabled"}>${label}</button>`;
+  }
+  $("#navRow").addEventListener("click",e=>{
+    const b=e.target.closest("[data-nav]"); if(!b) return;
+    const dir=Number(b.dataset.nav);
+    if(dir>0 && state.step===3 && !validInfo(true)) return;
+    if(dir>0 && state.step===4) return submit();
+    go(state.step+dir);
+  });
+  $("#cartbar").addEventListener("click",e=>{ if(state.step===3 && e.target.closest("button[disabled]")) validInfo(true); });
+
+  function go(n){
+    state.step=n;
+    ["step1","step2","step3","step4","stepDone"].forEach(id=>$("#"+id).classList.add("hidden"));
+    $(n==="done"?"#stepDone":"#step"+n).classList.remove("hidden");
+    $("#steps").classList.toggle("hidden", n==="done");
+    document.querySelectorAll("#steps li").forEach(li=>{ const s=Number(li.dataset.s); li.className = s===n?"on":(s<n?"past":""); });
+    if(n===1) renderDates();
+    if(n===2) renderProducts();
+    if(n===4) renderConfirm();
+    renderBar();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  async function submit(){
+    const f=info();
+    if($("#website").value) return; // スパム対策（人間には見えない欄）
+    const items=state.cart.map(c=>({...c}));
+    if(DEMO){
+      const no="T-"+String(db.reservations.length+1).padStart(4,"0");
+      db.reservations.push({ no, createdAt:new Date().toISOString(), date:state.date, slot:state.slot, ...f, items, status:"new" });
+      save(db);
+      return finish(no, "確認メールをお送りしました（※試作品のため実際には送信されません）。");
+    }
+    state.sending=true; renderBar();
+    try{
+      const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({ date:state.date, slot:state.slot, ...f, website:"", items:items.map(i=>({pid:i.pid,size:i.size,opt:i.opt,qty:i.qty})) })});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"送信できませんでした");
+      finish(j.no, "確認メールをお送りしました。届かない場合はお電話でお問い合わせください。");
+    }catch(err){
+      $("#e-submit").textContent = "ご予約を確定できませんでした："+err.message+"（お手数ですがお電話 0940-35-5575 でもご予約いただけます）";
+      await loadApi().catch(()=>{});
+    }finally{ state.sending=false; renderBar(); }
+  }
+  function finish(no,text){ $("#doneNum").textContent=no; $("#doneText").textContent=text+" 焼きたてをご用意してお待ちしています。"; go("done"); }
+  $("#againBtn").addEventListener("click",()=>{
+    state.cart=[]; state.date=null; state.slot=null;
+    ["name","tel","email","memo"].forEach(id=>$("#"+id).value="");
+    initSel(); go(1);
+  });
+
+  let tt; function toast(msg){
+    let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast"; el.setAttribute("role","status");
+      el.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9;transition:opacity .3s;max-width:90vw;text-align:center";
+      document.body.appendChild(el);}
+    el.textContent=msg; el.style.opacity="1"; clearTimeout(tt); tt=setTimeout(()=>el.style.opacity="0",1800);
+  }
+
+  // ======================================================================
+  //  オーナー画面（デモのみ。本番はスプレッドシートで管理）
+  // ======================================================================
+  const ST = { new:{label:"受付",cls:"st-new"}, ready:{label:"準備済",cls:"st-ready"}, done:{label:"受け渡し済",cls:"st-done"}, cancel:{label:"キャンセル",cls:"st-cancel"} };
+  const sumOf = r => r.items.reduce((a,i)=>a+i.price*i.qty,0);
+  const nameOf = pid => (pById(pid)||{name:pid}).name;
+
+  function renderAdmin(){
+    const rs=[...db.reservations].sort((a,b)=>(a.date+SLOTS.indexOf(a.slot)).localeCompare(b.date+SLOTS.indexOf(b.slot)));
+    const c=k=>db.reservations.filter(r=>r.status===k).length;
+    $("#stats").innerHTML=`<div class="stat"><b>${c("new")}</b><span>受付</span></div><div class="stat"><b>${c("ready")}</b><span>準備済</span></div><div class="stat"><b>${c("done")}</b><span>受け渡し済</span></div>`;
+    let last="", html="";
+    rs.forEach(r=>{
+      if(r.date!==last){ html+=`<div class="day-head">${jpDate(r.date)}</div>`; last=r.date; }
+      html+=`<div class="card ${r.status==="cancel"?"cancelled":""}"><div class="res-head"><div><div class="when">${esc(r.slot)}</div><div class="who">${esc(r.name)} 様 <small style="color:var(--muted);font-weight:400">${esc(r.no)}</small></div><div class="when">📞 ${esc(r.tel)}</div></div>
+        <span class="status ${ST[r.status].cls}">${ST[r.status].label}</span></div>
+        <ul class="res-items">${r.items.map(i=>`<li>${esc(nameOf(i.pid))}（${esc(itemText(i))}）× ${i.qty}</li>`).join("")}</ul>
+        ${r.memo?`<div class="info-note" style="margin:0 0 8px">💬 ${esc(r.memo)}</div>`:""}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${yen(sumOf(r))}</b>
+          <div class="res-actions">${Object.entries(ST).map(([k,v])=>`<button class="btn btn-sm ${r.status===k?"btn-primary":"btn-ghost"}" data-no="${r.no}" data-st="${k}">${v.label}</button>`).join("")}</div>
+        </div></div>`;
+    });
+    $("#resList").innerHTML = html || `<div class="empty">まだ予約はありません</div>`;
+
+    // 仕込み数
+    const dates=[...new Set(db.reservations.filter(r=>r.status!=="cancel").map(r=>r.date))].sort();
+    const cur=$("#prepDate").value;
+    $("#prepDate").innerHTML = dates.length ? dates.map(d=>`<option value="${d}" ${d===cur?"selected":""}>${jpDate(d)}</option>`).join("") : `<option>予約のある日はありません</option>`;
+    renderPrep();
+
+    // 商品
+    $("#prodAdmin").innerHTML = products.map(p=>`<div class="prod-row"><div><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${p.sizes.map(z=>z.label+" "+yen(z.price)).join(" / ")}・1日 ${p.limit}個まで${p.days?"・"+daysText(p.days)+"曜":""}</small></div>
+      <label class="switch" aria-label="${esc(p.name)} 予約受付"><input type="checkbox" data-act="${p.id}" ${db.inactive[p.id]?"":"checked"}><span></span></label></div>`).join("");
+    const hs=[...db.holidays].sort();
+    $("#holList").innerHTML = hs.length ? hs.map(h=>`<li><span>${jpDate(h)}</span><button class="btn btn-ghost btn-sm" data-hol="${h}">削除</button></li>`).join("") : `<li><span style="color:var(--muted)">登録なし</span></li>`;
+
+    // メール
+    const r=[...db.reservations].sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0];
+    $("#mailPreview").innerHTML = r ? `<div class="mail"><div class="mh"><span>件名</span>【パンのご予約】${jpDate(r.date)} ${esc(r.slot)} ${esc(r.name)}様<br><span>宛先</span>オーナーさまのGmail</div>
+<pre>新しいご予約が入りました。
+
+■ 予約番号：${esc(r.no)}
+■ 受け取り：${jpDate(r.date)} ${esc(r.slot)}
+■ お名前　：${esc(r.name)} 様
+■ 電話　　：${esc(r.tel)}
+■ メール　：${esc(r.email)}
+
+■ ご予約のパン
+${r.items.map(i=>`・${esc(nameOf(i.pid))}（${esc(itemText(i))}）× ${i.qty}　${yen(i.price*i.qty)}`).join("\n")}
+合計：${yen(sumOf(r))}（受け取り時にお支払い）
+${r.memo?"\n■ ご要望\n"+esc(r.memo)+"\n":""}
+予約一覧（スプレッドシート）で状態を更新できます。</pre></div>` : `<div class="empty">予約がありません</div>`;
+  }
+  function renderPrep(){
+    const d=$("#prepDate").value;
+    const rs=db.reservations.filter(r=>r.date===d && r.status!=="cancel");
+    if(!rs.length){ $("#prepList").innerHTML=`<div class="empty">この日の予約はありません</div>`; return; }
+    const g={};
+    rs.forEach(r=>r.items.forEach(i=>{
+      const k=i.pid+"|"+i.size; g[k]=g[k]||{pid:i.pid,size:i.size,n:0,opt:{}};
+      g[k].n+=i.qty; if(i.opt) g[k].opt[i.opt]=(g[k].opt[i.opt]||0)+i.qty;
+    }));
+    const order=pid=>products.findIndex(p=>p.id===pid);
+    $("#prepList").innerHTML = `<div class="row-label">${jpDate(d)}　予約 ${rs.length}件</div>` + Object.values(g).sort((a,b)=>order(a.pid)-order(b.pid)).map(x=>
+      `<div class="prep-row"><div><b>${esc(nameOf(x.pid))}</b>（${esc(x.size)}）${Object.keys(x.opt).length?`<small>${Object.entries(x.opt).map(([o,n])=>esc(o)+" "+n).join("・")}</small>`:""}</div><div class="n">${x.n}<small style="display:inline;font-size:13px;font-weight:400"> 個</small></div></div>`).join("");
+  }
+  $("#prepDate").addEventListener("change",renderPrep);
+  $("#resList").addEventListener("click",e=>{ const b=e.target.closest("[data-st]"); if(!b) return; const r=db.reservations.find(x=>x.no===b.dataset.no); r.status=b.dataset.st; save(db); renderAdmin(); });
+  $("#prodAdmin").addEventListener("change",e=>{ const i=e.target.closest("[data-act]"); if(!i) return; db.inactive[i.dataset.act]=!i.checked; save(db); renderAdmin(); });
+  $("#holAdd").addEventListener("click",()=>{ const v=$("#holInput").value; if(!v) return; if(!db.holidays.includes(v)) db.holidays.push(v); $("#holInput").value=""; save(db); renderAdmin(); });
+  $("#holList").addEventListener("click",e=>{ const b=e.target.closest("[data-hol]"); if(!b) return; db.holidays=db.holidays.filter(h=>h!==b.dataset.hol); save(db); renderAdmin(); });
+  $("#resetBtn").addEventListener("click",()=>{ if(confirm("デモデータを初期状態に戻しますか？")){ db=seed(); save(db); renderAdmin(); }});
+  document.querySelector(".tabs").addEventListener("click",e=>{
+    const b=e.target.closest("[data-tab]"); if(!b) return;
+    document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", x===b));
+    document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("hidden", p.dataset.panel!==b.dataset.tab));
+  });
+
+  // ======================================================================
+  //  本番：Apps Script から商品・休業日・予約数を読み込む
+  // ======================================================================
+  async function loadApi(){
+    const j=await (await fetch(API_URL+"?action=init")).json();
+    products=j.products; db.holidays=j.holidays; apiCounts=j.counts;
+    products.forEach(p=>{ if(!state.sel[p.id]) state.sel[p.id]={ opt:p.opt?p.opt.choices[0]:"", size:0, qty:1 }; });
+  }
+
+  function route(){
+    const isAdmin = DEMO && location.hash==="#admin";
+    $("#customer").classList.toggle("hidden",isAdmin);
+    $("#admin").classList.toggle("hidden",!isAdmin);
+    if(isAdmin){ db=load()||db; renderAdmin(); } else { if(DEMO) db=load()||db; go(state.step==="done"?1:state.step); }
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);
+
+  if(DEMO){ route(); }
+  else {
+    $("#demoBar").classList.add("hidden"); $("#adminLink").classList.add("hidden");
+    $("#dates").innerHTML=`<div class="empty" style="grid-column:1/-1">読み込み中…</div>`;
+    loadApi().then(()=>{ initSel(); route(); })
+      .catch(()=>{ $("#dates").innerHTML=`<div class="empty" style="grid-column:1/-1">読み込めませんでした。時間をおいて開き直すか、お電話（0940-35-5575）でご予約ください。</div>`; });
+  }
+})();
+</script>
+</body>
+</html>
