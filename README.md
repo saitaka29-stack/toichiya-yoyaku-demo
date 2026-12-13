@@ -9,6 +9,18 @@ Instagram プロフィールのリンクから、パンの取り置き予約が�
 | `index.html` | お客さま画面＋オーナー画面（`#admin`）。`API_URL` が空ならデモ、入れれば本番 |
 | `production/Code.gs` | 本番用の Google Apps Script（裏側の保存・メール送信） |
 
+## 公開のしかた（限定公開）
+このデモは **URLを知っている人だけが見られる** 形で公開する（検索に出さない・一般公開しない）。
+1. GitHub でこのリポジトリを **Private** にする（Settings → Danger Zone → Change visibility）
+2. Cloudflare（無料）→ Workers & Pages → Create → Pages → Connect to Git でこのリポジトリを選ぶ
+   - プロジェクト名は推測されにくいものに（例：`toichiya-demo-7k2p`）→ URL は `https://プロジェクト名.pages.dev`
+   - ビルドコマンド・出力ディレクトリは空欄のまま（`/` をそのまま公開）
+3. 出てきた URL を、お店に DM で送る
+
+検索よけは3重：ページ内の `noindex`、`_headers` の `X-Robots-Tag`、`robots.txt`。
+`Referrer-Policy: no-referrer` で、ページから外部へ移動しても URL が相手に伝わらない。
+※ URL を知っている人は誰でも開ける。デモの予約データは開いた人の端末内にしか保存されないので、他人に見えることはない。
+
 ## お客さま画面
 受け取り日時 → パンをえらぶ → お客さま情報 → 確認 → 予約完了
 - 定休日・臨時のお休みは選べない／しめきり（前日◯時）を過ぎた日は出ない
